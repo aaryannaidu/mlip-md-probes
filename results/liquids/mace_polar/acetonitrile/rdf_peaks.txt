@@ -1,0 +1,6 @@
+mace_polar/acetonitrile C-C: first peak 3.95 A, height 1.40
+mace_polar/acetonitrile C-H: first peak 3.85 A, height 1.03
+mace_polar/acetonitrile C-N: first peak 3.47 A, height 1.74
+mace_polar/acetonitrile H-H: first peak 4.13 A, height 1.03
+mace_polar/acetonitrile H-N: first peak 2.77 A, height 1.27
+mace_polar/acetonitrile N-N: first peak 3.77 A, height 1.30

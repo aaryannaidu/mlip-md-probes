@@ -1,0 +1,206 @@
+{
+ "water|static|0|0.90": {
+  "E": -416079.375,
+  "n_mol": 200,
+  "n_atoms": 600,
+  "P_vir_bar": 8344.247194824133
+ },
+ "water|static|0|1.00": {
+  "E": -416079.46875,
+  "n_mol": 200,
+  "n_atoms": 600,
+  "P_vir_bar": -1930.479968138506
+ },
+ "water|static|0|1.10": {
+  "E": -416078.15625,
+  "n_mol": 200,
+  "n_atoms": 600,
+  "P_vir_bar": -7109.424282275222
+ },
+ "water|static|1|0.90": {
+  "E": -416078.96875,
+  "n_mol": 200,
+  "n_atoms": 600,
+  "P_vir_bar": 7577.6367062416075
+ },
+ "water|static|1|1.00": {
+  "E": -416078.40625,
+  "n_mol": 200,
+  "n_atoms": 600,
+  "P_vir_bar": -1471.6210442461083
+ },
+ "water|static|1|1.10": {
+  "E": -416077.53125,
+  "n_mol": 200,
+  "n_atoms": 600,
+  "P_vir_bar": -6688.047251197463
+ },
+ "water|md|300": {
+  "E": -416058.90625,
+  "n_mol": 200,
+  "n_atoms": 600,
+  "P_vir_bar": -7993.25020960235
+ },
+ "water|md|500": {
+  "E": -416058.5625,
+  "n_mol": 200,
+  "n_atoms": 600,
+  "P_vir_bar": -5600.344597780397
+ },
+ "methanol|static|0|0.90": {
+  "E": -314922.65625,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": -480.79606837979924
+ },
+ "methanol|static|0|1.00": {
+  "E": -314921.125,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": -3177.374475155232
+ },
+ "methanol|static|0|1.10": {
+  "E": -314920.1875,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": -4600.684676597755
+ },
+ "methanol|static|1|0.90": {
+  "E": -314921.6875,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": -1281.1494224105954
+ },
+ "methanol|static|1|1.00": {
+  "E": -314919.65625,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": -3504.1434057930333
+ },
+ "methanol|static|1|1.10": {
+  "E": -314918.75,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": -4824.605269944635
+ },
+ "methanol|md|300": {
+  "E": -314903.65625,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": -1683.6132577925616
+ },
+ "methanol|md|500": {
+  "E": -314904.71875,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": -2698.3640942590237
+ },
+ "acetonitrile|static|0|0.90": {
+  "E": -361267.125,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": 4131.353269525816
+ },
+ "acetonitrile|static|0|1.00": {
+  "E": -361266.46875,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": -186.49254446377176
+ },
+ "acetonitrile|static|0|1.10": {
+  "E": -361266.71875,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": -3256.388434994315
+ },
+ "acetonitrile|static|1|0.90": {
+  "E": -361264.46875,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": 4430.83550057126
+ },
+ "acetonitrile|static|1|1.00": {
+  "E": -361263.90625,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": 466.04054726751735
+ },
+ "acetonitrile|static|1|1.10": {
+  "E": -361264.5625,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": -2648.5485182288508
+ },
+ "acetonitrile|md|300": {
+  "E": -361248.21875,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": -210.29533578782298
+ },
+ "acetonitrile|md|500": {
+  "E": -361248.75,
+  "n_mol": 100,
+  "n_atoms": 600,
+  "P_vir_bar": -1607.6312242714648
+ },
+ "carbon_tetrachloride|static|0|0.90": {
+  "E": -6135218.5,
+  "n_mol": 120,
+  "n_atoms": 600,
+  "P_vir_bar": 172.6693112594132
+ },
+ "carbon_tetrachloride|static|0|1.00": {
+  "E": -6135216.5,
+  "n_mol": 120,
+  "n_atoms": 600,
+  "P_vir_bar": -1499.8040867339405
+ },
+ "carbon_tetrachloride|static|0|1.10": {
+  "E": -6135214.0,
+  "n_mol": 120,
+  "n_atoms": 600,
+  "P_vir_bar": -2987.409031836991
+ },
+ "carbon_tetrachloride|static|1|0.90": {
+  "E": -6135217.5,
+  "n_mol": 120,
+  "n_atoms": 600,
+  "P_vir_bar": 1048.2895813786502
+ },
+ "carbon_tetrachloride|static|1|1.00": {
+  "E": -6135216.5,
+  "n_mol": 120,
+  "n_atoms": 600,
+  "P_vir_bar": -1223.7595717216539
+ },
+ "carbon_tetrachloride|static|1|1.10": {
+  "E": -6135214.0,
+  "n_mol": 120,
+  "n_atoms": 600,
+  "P_vir_bar": -2835.72657575027
+ },
+ "carbon_tetrachloride|md|300": {
+  "E": -6135197.5,
+  "n_mol": 120,
+  "n_atoms": 600,
+  "P_vir_bar": -235.930885595444
+ },
+ "carbon_tetrachloride|md|500": {
+  "E": -6135197.0,
+  "n_mol": 120,
+  "n_atoms": 600,
+  "P_vir_bar": 187.9618213159721
+ },
+ "water|monomer": {
+  "E": -2079.8662109375
+ },
+ "methanol|monomer": {
+  "E": -3148.82373046875
+ },
+ "acetonitrile|monomer": {
+  "E": -3612.3623046875
+ },
+ "carbon_tetrachloride|monomer": {
+  "E": -51126.3125
+ }
+}

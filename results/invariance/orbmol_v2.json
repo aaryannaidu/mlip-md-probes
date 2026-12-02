@@ -1,0 +1,394 @@
+{
+ "water|static|repeat": {
+  "dE_meV_atom": 0.005696614583333333,
+  "dF_max_meV": 1.1178885220285233,
+  "dF_rms_meV": 0.37584136400199014,
+  "dS_max_bar": 2.5485807013437154,
+  "n_atoms": 600
+ },
+ "water|static|translate": {
+  "dE_meV_atom": 0.012969970703125,
+  "dF_max_meV": 19.307044704725904,
+  "dF_rms_meV": 4.303538450149911,
+  "dS_max_bar": 12.429553420487792,
+  "n_atoms": 600
+ },
+ "water|static|permute": {
+  "dE_meV_atom": 0.0045013427734375,
+  "dF_max_meV": 1.2889482898813467,
+  "dF_rms_meV": 0.3810763860857068,
+  "dS_max_bar": 1.219081049764529,
+  "n_atoms": 600
+ },
+ "water|static|cell_choice": {
+  "dE_meV_atom": -0.0041961669921875,
+  "dF_max_meV": 13.61198816286648,
+  "dF_rms_meV": 2.703579372309012,
+  "dS_max_bar": 14.924416964191945,
+  "n_atoms": 600
+ },
+ "water|static|rotate": {
+  "dE_meV_atom": -0.0069427490234375,
+  "dF_max_meV": 153.8966572300184,
+  "dF_rms_meV": 22.069856553165728,
+  "dS_max_bar": 197.22142596055278,
+  "n_atoms": 600
+ },
+ "water|static|super_2x1x1": {
+  "dE_meV_atom": 0.008341471354166666,
+  "dF_max_meV": 12.583279511198757,
+  "dF_rms_meV": 1.7434667469654666,
+  "dS_max_bar": 15.852530076742173,
+  "n_atoms": 1200
+ },
+ "water|static|super_2x2x2": {
+  "dE_meV_atom": 0.005823771158854167,
+  "dF_max_meV": 14.649508943011158,
+  "dF_rms_meV": 3.02745152947094,
+  "dS_max_bar": 16.902998937249183,
+  "n_atoms": 4800
+ },
+ "methanol|static|repeat": {
+  "dE_meV_atom": 0.003337860107421875,
+  "dF_max_meV": 0.7064592375251452,
+  "dF_rms_meV": 0.24589343352512613,
+  "dS_max_bar": 0.6267001724615694,
+  "n_atoms": 600
+ },
+ "methanol|static|translate": {
+  "dE_meV_atom": 0.014209747314453125,
+  "dF_max_meV": 91.32303930494874,
+  "dF_rms_meV": 26.199762084259316,
+  "dS_max_bar": 48.63939409935661,
+  "n_atoms": 600
+ },
+ "methanol|static|permute": {
+  "dE_meV_atom": -0.002498626708984375,
+  "dF_max_meV": 0.8403606444726945,
+  "dF_rms_meV": 0.23964014624929908,
+  "dS_max_bar": 0.679181648957514,
+  "n_atoms": 600
+ },
+ "methanol|static|cell_choice": {
+  "dE_meV_atom": -0.00637054443359375,
+  "dF_max_meV": 85.92652167737538,
+  "dF_rms_meV": 16.974825531576084,
+  "dS_max_bar": 52.8893911617701,
+  "n_atoms": 600
+ },
+ "methanol|static|rotate": {
+  "dE_meV_atom": 0.014425913492838541,
+  "dF_max_meV": 303.272343067441,
+  "dF_rms_meV": 34.1245888842718,
+  "dS_max_bar": 183.96654662491014,
+  "n_atoms": 600
+ },
+ "methanol|static|super_2x1x1": {
+  "dE_meV_atom": -0.0033060709635416665,
+  "dF_max_meV": 71.99432946876938,
+  "dF_rms_meV": 12.07469944590238,
+  "dS_max_bar": 1.1314176327832974,
+  "n_atoms": 1200
+ },
+ "methanol|static|super_2x2x2": {
+  "dE_meV_atom": 0.004049936930338542,
+  "dF_max_meV": 85.02966884579325,
+  "dF_rms_meV": 18.648960167541038,
+  "dS_max_bar": 2.0453553842897527,
+  "n_atoms": 4800
+ },
+ "acetonitrile|static|repeat": {
+  "dE_meV_atom": 0.0012079874674479167,
+  "dF_max_meV": 1.2646245122507456,
+  "dF_rms_meV": 0.304834831253808,
+  "dS_max_bar": 1.2224383721170016,
+  "n_atoms": 600
+ },
+ "acetonitrile|static|translate": {
+  "dE_meV_atom": 0.006071726481119792,
+  "dF_max_meV": 128.55672132262063,
+  "dF_rms_meV": 27.596562671091863,
+  "dS_max_bar": 87.16727934469935,
+  "n_atoms": 600
+ },
+ "acetonitrile|static|permute": {
+  "dE_meV_atom": 0.006256103515625,
+  "dF_max_meV": 1.4840559547859582,
+  "dF_rms_meV": 0.32785505755509164,
+  "dS_max_bar": 1.059106971143061,
+  "n_atoms": 600
+ },
+ "acetonitrile|static|cell_choice": {
+  "dE_meV_atom": -0.0037511189778645835,
+  "dF_max_meV": 124.08994216507526,
+  "dF_rms_meV": 18.976998959310947,
+  "dS_max_bar": 30.983754600635653,
+  "n_atoms": 600
+ },
+ "acetonitrile|static|rotate": {
+  "dE_meV_atom": 0.03791173299153646,
+  "dF_max_meV": 422.5567941248496,
+  "dF_rms_meV": 46.836883570857445,
+  "dS_max_bar": 232.73176500344164,
+  "n_atoms": 600
+ },
+ "acetonitrile|static|super_2x1x1": {
+  "dE_meV_atom": 0.0007565816243489584,
+  "dF_max_meV": 105.1857525287427,
+  "dF_rms_meV": 10.997255565999563,
+  "dS_max_bar": 1.600650061018474,
+  "n_atoms": 1200
+ },
+ "acetonitrile|static|super_2x2x2": {
+  "dE_meV_atom": 0.0023778279622395835,
+  "dF_max_meV": 123.66594551515662,
+  "dF_rms_meV": 16.82400666894039,
+  "dS_max_bar": 1.296299463871401,
+  "n_atoms": 4800
+ },
+ "carbon_tetrachloride|static|repeat": {
+  "dE_meV_atom": -0.004685719807942708,
+  "dF_max_meV": 0.820464612456582,
+  "dF_rms_meV": 0.24325225968188333,
+  "dS_max_bar": 0.9876123253523839,
+  "n_atoms": 600
+ },
+ "carbon_tetrachloride|static|translate": {
+  "dE_meV_atom": 0.04601160685221354,
+  "dF_max_meV": 184.31122275206002,
+  "dF_rms_meV": 49.98875382737244,
+  "dS_max_bar": 66.18905062527372,
+  "n_atoms": 600
+ },
+ "carbon_tetrachloride|static|permute": {
+  "dE_meV_atom": -0.0009409586588541666,
+  "dF_max_meV": 0.7441183500292929,
+  "dF_rms_meV": 0.242292943026821,
+  "dS_max_bar": 1.3472188528839033,
+  "n_atoms": 600
+ },
+ "carbon_tetrachloride|static|cell_choice": {
+  "dE_meV_atom": 0.015494028727213541,
+  "dF_max_meV": 146.76562386426244,
+  "dF_rms_meV": 27.029242350628312,
+  "dS_max_bar": 17.43084461822128,
+  "n_atoms": 600
+ },
+ "carbon_tetrachloride|static|rotate": {
+  "dE_meV_atom": 0.0020599365234375,
+  "dF_max_meV": 281.43220065539543,
+  "dF_rms_meV": 44.459955241816566,
+  "dS_max_bar": 413.5097057529565,
+  "n_atoms": 600
+ },
+ "carbon_tetrachloride|static|super_2x1x1": {
+  "dE_meV_atom": 0.004488627115885417,
+  "dF_max_meV": 136.58685542735967,
+  "dF_rms_meV": 17.528092534372796,
+  "dS_max_bar": 0.5147071882818078,
+  "n_atoms": 1200
+ },
+ "carbon_tetrachloride|static|super_2x2x2": {
+  "dE_meV_atom": 0.021044413248697918,
+  "dF_max_meV": 171.2310633605479,
+  "dF_rms_meV": 33.74339889074806,
+  "dS_max_bar": 1.9524694658713415,
+  "n_atoms": 4800
+ },
+ "water|md|repeat": {
+  "dE_meV_atom": -0.0037638346354166665,
+  "dF_max_meV": 1.1305263117665545,
+  "dF_rms_meV": 0.3932427211028074,
+  "dS_max_bar": 3.5632381234243513,
+  "n_atoms": 600
+ },
+ "water|md|translate": {
+  "dE_meV_atom": -0.029729207356770832,
+  "dF_max_meV": 331.0092599087109,
+  "dF_rms_meV": 80.9297748029617,
+  "dS_max_bar": 157.40264947633656,
+  "n_atoms": 600
+ },
+ "water|md|permute": {
+  "dE_meV_atom": -0.004704793294270833,
+  "dF_max_meV": 1.5129030698470707,
+  "dF_rms_meV": 0.42143632190239844,
+  "dS_max_bar": 21.521182350983846,
+  "n_atoms": 600
+ },
+ "water|md|cell_choice": {
+  "dE_meV_atom": -0.076751708984375,
+  "dF_max_meV": 312.0503322862966,
+  "dF_rms_meV": 56.648423168679656,
+  "dS_max_bar": 110.56613748025778,
+  "n_atoms": 600
+ },
+ "water|md|rotate": {
+  "dE_meV_atom": -0.20284016927083334,
+  "dF_max_meV": 524.2979151236261,
+  "dF_rms_meV": 77.26874590539177,
+  "dS_max_bar": 970.764878902756,
+  "n_atoms": 600
+ },
+ "water|md|super_2x1x1": {
+  "dE_meV_atom": 0.0035858154296875,
+  "dF_max_meV": 326.8716487459346,
+  "dF_rms_meV": 34.59099636097024,
+  "dS_max_bar": 12.0296590247266,
+  "n_atoms": 1200
+ },
+ "water|md|super_2x2x2": {
+  "dE_meV_atom": 0.0015004475911458333,
+  "dF_max_meV": 326.8044086203828,
+  "dF_rms_meV": 58.162781181409045,
+  "dS_max_bar": 13.597901599148289,
+  "n_atoms": 4800
+ },
+ "methanol|md|repeat": {
+  "dE_meV_atom": 0.002651214599609375,
+  "dF_max_meV": 1.0166317101099762,
+  "dF_rms_meV": 0.27717793365947463,
+  "dS_max_bar": 3.128278360870667,
+  "n_atoms": 600
+ },
+ "methanol|md|translate": {
+  "dE_meV_atom": -0.011889139811197916,
+  "dF_max_meV": 58.40655291579853,
+  "dF_rms_meV": 13.942376562165277,
+  "dS_max_bar": 35.39811474120431,
+  "n_atoms": 600
+ },
+ "methanol|md|permute": {
+  "dE_meV_atom": -0.004679361979166667,
+  "dF_max_meV": 0.9192570587333999,
+  "dF_rms_meV": 0.27499880054982306,
+  "dS_max_bar": 7.550991006528028,
+  "n_atoms": 600
+ },
+ "methanol|md|cell_choice": {
+  "dE_meV_atom": -0.020535786946614582,
+  "dF_max_meV": 48.61613875192725,
+  "dF_rms_meV": 10.84729664066505,
+  "dS_max_bar": 30.950781731628815,
+  "n_atoms": 600
+ },
+ "methanol|md|rotate": {
+  "dE_meV_atom": 0.065460205078125,
+  "dF_max_meV": 233.74935489916066,
+  "dF_rms_meV": 33.87962901023855,
+  "dS_max_bar": 339.18960182663204,
+  "n_atoms": 600
+ },
+ "methanol|md|super_2x1x1": {
+  "dE_meV_atom": -0.002765655517578125,
+  "dF_max_meV": 48.14083269295795,
+  "dF_rms_meV": 7.705874341813094,
+  "dS_max_bar": 3.114149629304011,
+  "n_atoms": 1200
+ },
+ "methanol|md|super_2x2x2": {
+  "dE_meV_atom": 0.00012715657552083334,
+  "dF_max_meV": 70.56605826128443,
+  "dF_rms_meV": 10.76973536574014,
+  "dS_max_bar": 7.164525900176726,
+  "n_atoms": 4800
+ },
+ "acetonitrile|md|repeat": {
+  "dE_meV_atom": 0.008150736490885416,
+  "dF_max_meV": 1.9025324871087348,
+  "dF_rms_meV": 0.3712293700923837,
+  "dS_max_bar": 4.023377803621581,
+  "n_atoms": 600
+ },
+ "acetonitrile|md|translate": {
+  "dE_meV_atom": 0.03426233927408854,
+  "dF_max_meV": 671.2489330141005,
+  "dF_rms_meV": 92.92331603654767,
+  "dS_max_bar": 136.12599210335782,
+  "n_atoms": 600
+ },
+ "acetonitrile|md|permute": {
+  "dE_meV_atom": 0.007731119791666667,
+  "dF_max_meV": 1.9472331157824734,
+  "dF_rms_meV": 0.392875901408991,
+  "dS_max_bar": 5.416666579897749,
+  "n_atoms": 600
+ },
+ "acetonitrile|md|cell_choice": {
+  "dE_meV_atom": 0.044422149658203125,
+  "dF_max_meV": 568.2590066701612,
+  "dF_rms_meV": 77.20962393437213,
+  "dS_max_bar": 263.23309726052315,
+  "n_atoms": 600
+ },
+ "acetonitrile|md|rotate": {
+  "dE_meV_atom": -0.021355946858723957,
+  "dF_max_meV": 756.802503996521,
+  "dF_rms_meV": 85.0427961351073,
+  "dS_max_bar": 745.8329685462778,
+  "n_atoms": 600
+ },
+ "acetonitrile|md|super_2x1x1": {
+  "dE_meV_atom": 0.01346588134765625,
+  "dF_max_meV": 166.46192130031488,
+  "dF_rms_meV": 27.452760253290492,
+  "dS_max_bar": 3.038936282713199,
+  "n_atoms": 1200
+ },
+ "acetonitrile|md|super_2x2x2": {
+  "dE_meV_atom": 0.0313568115234375,
+  "dF_max_meV": 699.4388044769739,
+  "dF_rms_meV": 76.31759415914475,
+  "dS_max_bar": 6.410620514138136,
+  "n_atoms": 4800
+ },
+ "carbon_tetrachloride|md|repeat": {
+  "dE_meV_atom": -0.0045426686604817705,
+  "dF_max_meV": 0.9327562702806419,
+  "dF_rms_meV": 0.2693860298848007,
+  "dS_max_bar": 2.2836320123610787,
+  "n_atoms": 600
+ },
+ "carbon_tetrachloride|md|translate": {
+  "dE_meV_atom": -0.019693374633789062,
+  "dF_max_meV": 104.59742170555943,
+  "dF_rms_meV": 26.78932760488274,
+  "dS_max_bar": 36.56511066502839,
+  "n_atoms": 600
+ },
+ "carbon_tetrachloride|md|permute": {
+  "dE_meV_atom": -0.005671183268229167,
+  "dF_max_meV": 0.9676733106944629,
+  "dF_rms_meV": 0.2821905118478925,
+  "dS_max_bar": 2.6593723389753143,
+  "n_atoms": 600
+ },
+ "carbon_tetrachloride|md|cell_choice": {
+  "dE_meV_atom": -0.00017801920572916666,
+  "dF_max_meV": 94.11734289237566,
+  "dF_rms_meV": 17.746102801431523,
+  "dS_max_bar": 25.08796431466914,
+  "n_atoms": 600
+ },
+ "carbon_tetrachloride|md|rotate": {
+  "dE_meV_atom": -0.054346720377604164,
+  "dF_max_meV": 107.05141237537231,
+  "dF_rms_meV": 18.213659154012305,
+  "dS_max_bar": 85.5601870238619,
+  "n_atoms": 600
+ },
+ "carbon_tetrachloride|md|super_2x1x1": {
+  "dE_meV_atom": -0.0015004475911458333,
+  "dF_max_meV": 94.32623872942033,
+  "dF_rms_meV": 11.139380187264008,
+  "dS_max_bar": 3.3286918535224395,
+  "n_atoms": 1200
+ },
+ "carbon_tetrachloride|md|super_2x2x2": {
+  "dE_meV_atom": 0.0067106882731119795,
+  "dF_max_meV": 103.90554536235491,
+  "dF_rms_meV": 20.133484229151634,
+  "dS_max_bar": 4.972380921920529,
+  "n_atoms": 4800
+ }
+}

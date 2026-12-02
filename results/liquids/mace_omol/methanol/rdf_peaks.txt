@@ -1,0 +1,6 @@
+mace_omol/methanol C-C: first peak 3.91 A, height 1.99
+mace_omol/methanol C-H: first peak 3.35 A, height 1.11
+mace_omol/methanol C-O: first peak 3.51 A, height 1.95
+mace_omol/methanol H-H: first peak 3.89 A, height 1.04
+mace_omol/methanol H-O: first peak 3.31 A, height 1.00
+mace_omol/methanol O-O: first peak 2.77 A, height 3.43

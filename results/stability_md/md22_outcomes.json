@@ -1,0 +1,569 @@
+{
+ "mace_omol|T2000|Ac-Ala3-NHMe": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8489557504653931,
+  "jump_med": 725.2366943359375,
+  "Fmax": 16.366722106933594
+ },
+ "mace_omol|T2000|DHA": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8255597949028015,
+  "jump_med": 663.11474609375,
+  "Fmax": 15.971209526062012
+ },
+ "mace_omol|T2000|stachyose": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 1,
+  "broken_end": 0,
+  "dmin": 0.7884554862976074,
+  "jump_med": 500.8995361328125,
+  "Fmax": 18.91631317138672
+ },
+ "mace_omol|T2000|AT-AT": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8308612108230591,
+  "jump_med": 571.9354248046875,
+  "Fmax": 18.056987762451172
+ },
+ "mace_omol|T2000|AT-AT-CG-CG": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8274631500244141,
+  "jump_med": 439.4691162109375,
+  "Fmax": 18.924468994140625
+ },
+ "mace_omol|T2000|buckyball-catcher": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8630592823028564,
+  "jump_med": 378.1702880859375,
+  "Fmax": 18.322891235351562
+ },
+ "mace_omol|T2000|double-walled_nanotube": {
+  "guard": 3,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": null,
+  "dmin": null,
+  "jump_med": null,
+  "Fmax": null
+ },
+ "mace_omol|T3000|Ac-Ala3-NHMe": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 3,
+  "dmin": 0.8241327404975891,
+  "jump_med": 1131.584716796875,
+  "Fmax": 19.63161849975586
+ },
+ "mace_omol|T3000|DHA": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 0,
+  "dmin": 0.8307346105575562,
+  "jump_med": 1057.0458984375,
+  "Fmax": 24.65230941772461
+ },
+ "mace_omol|T3000|stachyose": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 0,
+  "dmin": 0.753058135509491,
+  "jump_med": 746.482421875,
+  "Fmax": 23.555484771728516
+ },
+ "mace_omol|T3000|AT-AT": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 2,
+  "broken_end": 0,
+  "dmin": 0.7770513892173767,
+  "jump_med": 1037.155517578125,
+  "Fmax": 24.845584869384766
+ },
+ "mace_omol|T3000|AT-AT-CG-CG": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 4,
+  "dmin": 0.7950633764266968,
+  "jump_med": 734.10400390625,
+  "Fmax": 24.970691680908203
+ },
+ "mace_omol|T3000|buckyball-catcher": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8856791257858276,
+  "jump_med": 727.445556640625,
+  "Fmax": 21.971879959106445
+ },
+ "mace_omol|T3000|double-walled_nanotube": {
+  "guard": 3,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": null,
+  "dmin": null,
+  "jump_med": null,
+  "Fmax": null
+ },
+ "mace_omol|T5000|Ac-Ala3-NHMe": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 34,
+  "dmin": 0.567109227180481,
+  "jump_med": 1967.878662109375,
+  "Fmax": 29.04825210571289
+ },
+ "mace_omol|T5000|DHA": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 37,
+  "dmin": 0.5118163824081421,
+  "jump_med": 1721.069091796875,
+  "Fmax": 35.69218063354492
+ },
+ "mace_omol|T5000|stachyose": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 114,
+  "dmin": 0.4302866756916046,
+  "jump_med": 1270.77294921875,
+  "Fmax": 37.962162017822266
+ },
+ "mace_omol|T5000|AT-AT": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 31,
+  "dmin": 0.7693782448768616,
+  "jump_med": 1475.39013671875,
+  "Fmax": 37.68619155883789
+ },
+ "mace_omol|T5000|AT-AT-CG-CG": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 65,
+  "dmin": 0.7633460760116577,
+  "jump_med": 1174.453125,
+  "Fmax": 38.70377731323242
+ },
+ "mace_omol|T5000|buckyball-catcher": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 3,
+  "dmin": 0.7908927798271179,
+  "jump_med": 1248.1494140625,
+  "Fmax": 33.16736602783203
+ },
+ "mace_omol|T5000|double-walled_nanotube": {
+  "guard": 3,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": null,
+  "dmin": null,
+  "jump_med": null,
+  "Fmax": null
+ },
+ "orbmol_v2|T2000|Ac-Ala3-NHMe": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8633686304092407,
+  "jump_med": 619.1014404296875,
+  "Fmax": 17.691558837890625
+ },
+ "orbmol_v2|T2000|DHA": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8475730419158936,
+  "jump_med": 739.6737060546875,
+  "Fmax": 15.801390647888184
+ },
+ "orbmol_v2|T2000|stachyose": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 1,
+  "broken_end": 0,
+  "dmin": 0.7963801622390747,
+  "jump_med": 520.3204345703125,
+  "Fmax": 17.98188018798828
+ },
+ "orbmol_v2|T2000|AT-AT": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8251304626464844,
+  "jump_med": 546.9901123046875,
+  "Fmax": 19.555185317993164
+ },
+ "orbmol_v2|T2000|AT-AT-CG-CG": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 1,
+  "broken_end": 0,
+  "dmin": 0.792595624923706,
+  "jump_med": 449.5069580078125,
+  "Fmax": 24.320768356323242
+ },
+ "orbmol_v2|T2000|buckyball-catcher": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.845740556716919,
+  "jump_med": 399.4248046875,
+  "Fmax": 20.72907066345215
+ },
+ "orbmol_v2|T2000|double-walled_nanotube": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8554502725601196,
+  "jump_med": 289.48583984375,
+  "Fmax": 20.566617965698242
+ },
+ "orbmol_v2|T3000|Ac-Ala3-NHMe": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 1,
+  "broken_end": 0,
+  "dmin": 0.835209846496582,
+  "jump_med": 1210.030029296875,
+  "Fmax": 21.80791664123535
+ },
+ "orbmol_v2|T3000|DHA": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 1,
+  "dmin": 0.8312473893165588,
+  "jump_med": 1095.3203125,
+  "Fmax": 21.73511505126953
+ },
+ "orbmol_v2|T3000|stachyose": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 2,
+  "dmin": 0.7632209658622742,
+  "jump_med": 855.877197265625,
+  "Fmax": 23.824464797973633
+ },
+ "orbmol_v2|T3000|AT-AT": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 0,
+  "dmin": 0.8096411824226379,
+  "jump_med": 1010.36376953125,
+  "Fmax": 27.063234329223633
+ },
+ "orbmol_v2|T3000|AT-AT-CG-CG": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 1,
+  "dmin": 0.800703763961792,
+  "jump_med": 626.06005859375,
+  "Fmax": 28.281875610351562
+ },
+ "orbmol_v2|T3000|buckyball-catcher": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 2,
+  "broken_end": 0,
+  "dmin": 0.8292146325111389,
+  "jump_med": 721.047119140625,
+  "Fmax": 25.67577362060547
+ },
+ "orbmol_v2|T3000|double-walled_nanotube": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 3,
+  "dmin": 0.8419486284255981,
+  "jump_med": 392.577392578125,
+  "Fmax": 28.931930541992188
+ },
+ "orbmol_v2|T5000|Ac-Ala3-NHMe": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 31,
+  "dmin": 0.5952965617179871,
+  "jump_med": 2061.087158203125,
+  "Fmax": 34.73808670043945
+ },
+ "orbmol_v2|T5000|DHA": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 25,
+  "dmin": 0.5580921173095703,
+  "jump_med": 1851.8896484375,
+  "Fmax": 38.239845275878906
+ },
+ "orbmol_v2|T5000|stachyose": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 58,
+  "dmin": 0.5622163414955139,
+  "jump_med": 1122.703369140625,
+  "Fmax": 34.06650161743164
+ },
+ "orbmol_v2|T5000|AT-AT": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 33,
+  "dmin": 0.7437745332717896,
+  "jump_med": 1361.4169921875,
+  "Fmax": 33.884029388427734
+ },
+ "orbmol_v2|T5000|AT-AT-CG-CG": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 54,
+  "dmin": 0.7683389782905579,
+  "jump_med": 1049.42431640625,
+  "Fmax": 40.47843933105469
+ },
+ "orbmol_v2|T5000|buckyball-catcher": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 4,
+  "dmin": 0.7893867492675781,
+  "jump_med": 1190.74658203125,
+  "Fmax": 33.969329833984375
+ },
+ "orbmol_v2|T5000|double-walled_nanotube": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 63,
+  "dmin": 0.7788879871368408,
+  "jump_med": 769.3720703125,
+  "Fmax": 35.986480712890625
+ },
+ "mace_polar|T2000|Ac-Ala3-NHMe": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8455731868743896,
+  "jump_med": 713.8829345703125,
+  "Fmax": 17.356901168823242
+ },
+ "mace_polar|T2000|DHA": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8106122016906738,
+  "jump_med": 728.9281005859375,
+  "Fmax": 17.479934692382812
+ },
+ "mace_polar|T2000|stachyose": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8019804358482361,
+  "jump_med": 477.558837890625,
+  "Fmax": 16.750452041625977
+ },
+ "mace_polar|T2000|AT-AT": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 2,
+  "broken_end": 0,
+  "dmin": 0.840569257736206,
+  "jump_med": 626.7650146484375,
+  "Fmax": 23.079294204711914
+ },
+ "mace_polar|T2000|AT-AT-CG-CG": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.797468364238739,
+  "jump_med": 452.7760009765625,
+  "Fmax": 23.334360122680664
+ },
+ "mace_polar|T2000|buckyball-catcher": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8829200267791748,
+  "jump_med": 520.7012939453125,
+  "Fmax": 18.98773956298828
+ },
+ "mace_polar|T2000|double-walled_nanotube": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 2,
+  "broken_end": 0,
+  "dmin": 0.8429843187332153,
+  "jump_med": 309.393798828125,
+  "Fmax": 19.96233367919922
+ },
+ "mace_polar|T3000|Ac-Ala3-NHMe": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 1,
+  "broken_end": 0,
+  "dmin": 0.8140729665756226,
+  "jump_med": 1229.90966796875,
+  "Fmax": 21.220285415649414
+ },
+ "mace_polar|T3000|DHA": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 1,
+  "broken_end": 0,
+  "dmin": 0.8220155835151672,
+  "jump_med": 1119.290771484375,
+  "Fmax": 22.610340118408203
+ },
+ "mace_polar|T3000|stachyose": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 2,
+  "broken_end": 0,
+  "dmin": 0.7580915689468384,
+  "jump_med": 858.99072265625,
+  "Fmax": 25.84893798828125
+ },
+ "mace_polar|T3000|AT-AT": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 4,
+  "dmin": 0.747435986995697,
+  "jump_med": 818.463134765625,
+  "Fmax": 30.754554748535156
+ },
+ "mace_polar|T3000|AT-AT-CG-CG": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 3,
+  "dmin": 0.781075119972229,
+  "jump_med": 713.230712890625,
+  "Fmax": 29.00690269470215
+ },
+ "mace_polar|T3000|buckyball-catcher": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 0,
+  "broken_end": 0,
+  "dmin": 0.8453482985496521,
+  "jump_med": 612.15478515625,
+  "Fmax": 25.4605770111084
+ },
+ "mace_polar|T3000|double-walled_nanotube": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 1,
+  "dmin": 0.832345724105835,
+  "jump_med": 485.392333984375,
+  "Fmax": 28.404396057128906
+ },
+ "mace_polar|T5000|Ac-Ala3-NHMe": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 32,
+  "dmin": 0.662750244140625,
+  "jump_med": 1816.5498046875,
+  "Fmax": 30.939722061157227
+ },
+ "mace_polar|T5000|DHA": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 25,
+  "dmin": 0.5437078475952148,
+  "jump_med": 1653.210205078125,
+  "Fmax": 32.29948043823242
+ },
+ "mace_polar|T5000|stachyose": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 102,
+  "dmin": 0.4875274896621704,
+  "jump_med": 1290.92431640625,
+  "Fmax": 33.32735824584961
+ },
+ "mace_polar|T5000|AT-AT": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 35,
+  "dmin": 0.767015814781189,
+  "jump_med": 1426.026611328125,
+  "Fmax": 31.984411239624023
+ },
+ "mace_polar|T5000|AT-AT-CG-CG": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 66,
+  "dmin": 0.5010761022567749,
+  "jump_med": 1039.4609375,
+  "Fmax": 36.51327133178711
+ },
+ "mace_polar|T5000|buckyball-catcher": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 6,
+  "dmin": 0.786567211151123,
+  "jump_med": 956.263671875,
+  "Fmax": 36.397796630859375
+ },
+ "mace_polar|T5000|double-walled_nanotube": {
+  "guard": 0,
+  "seeds": 3,
+  "seeds_any_break": 3,
+  "broken_end": 74,
+  "dmin": 0.7386951446533203,
+  "jump_med": 781.1510009765625,
+  "Fmax": 35.10784912109375
+ }
+}

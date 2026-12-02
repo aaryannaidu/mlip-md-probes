@@ -1,0 +1,371 @@
+\documentclass[aps,prl,twocolumn,superscriptaddress,nofootinbib,floatfix,longbibliography]{revtex4-2}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\graphicspath{{figures/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\dhvap}{\Delta H_{\mathrm{vap}}}
+\newcommand{\wb}{$\omega$B97M}
+\newcommand{\ccl}{CCl$_4$}
+\newcommand{\evA}{eV\,\AA$^{-1}$}
+\newcommand{\mevA}{meV\,\AA$^{-1}$}
+\newcommand{\Er}{E_{\mathrm{reach}}}
+\newcommand{\rms}{\operatorname{rms}}
+\newcommand{\kB}{k_{\mathrm B}}
+
+\begin{document}
+
+\title{What reference-free probes can tell about foundation machine-learned interatomic potentials in molecular dynamics}
+
+\author{Aaryan Naidu}
+\affiliation{Entele, \href{https://entele.org}{\texttt{entele.org}}\\ \textnormal{\texttt{cs5240484@iitd.ac.in}, \texttt{aaryan\_naidu@entele.org}}}
+\date{Draft v0.2, \today}
+
+\begin{abstract}
+Foundation machine-learned interatomic potentials are now used routinely for molecular dynamics, yet whether a model is safe and accurate for a given system is usually learned only by running the simulation. Building on recently proposed bond-scan smoothness metrics, we test what probes that cost minutes and need no reference calculation can tell in advance, scoring each against simulations we ran ourselves with predictions written down beforehand. \textbf{We find that reference-free probes can certify stability and expose outliers, but that accuracy needs an anchor.} For stability, what matters is thermal reachability: the energy barrier in front of a model's short-range breakdown identifies the one unstable model of six and, with one exception, the temperature at which it fails, though not which molecule fails, whereas smoothness over the full bond scan varies between models by a factor of 11 across 485 molecules and orders them neither by stability nor by accuracy. For outliers, comparing models on common configurations singles out the deviating model, and a static volume scan of a packed liquid box reproduces between-model differences in the enthalpy of vaporisation from 100\,ps simulations. Accuracy is out of reach: near equilibrium the models share the same intramolecular potential and an error common to them leaves no trace in any probe. We also find that single-precision summation of atomic reference energies shifts the energy of a heavy-atom liquid box by up to 0.25\,eV per molecule, enough to change an enthalpy of vaporisation by 24\,kJ\,mol$^{-1}$ without affecting forces or structure.
+\end{abstract}
+
+\maketitle
+
+\textit{Introduction}---Machine-learned interatomic potentials trained on large quantum-chemical datasets are now distributed as general-purpose ``foundation'' models \cite{maceomol,levine2025omol25,wood2025uma,fu2025esen,rhodes2025orbv3,kovacs2025maceoff,batatia2026macepolar}. A user with a new molecule or liquid can choose among several, each reporting low energy and force errors on held-out data. Such errors do not tell whether a model will run stable molecular dynamics (MD) or reproduce observables \cite{fu2023forces,stocker2022robust}, so the question \emph{is this model safe and accurate for my system?} is in practice answered by running the simulation, at a cost of GPU-hours to GPU-days per model and system.
+
+Several recent works seek cheaper answers. \citet{liu2026bsct} introduced the Bond Smoothness Characterization Test (BSCT), which stretches and compresses one bond per molecule and scores the smoothness of the model's forces along the scan against density-functional theory (DFT), and related the score to stability in high-temperature MD. Benchmarks such as MLIP Arena \cite{chiang2025mliparena} and MLIPAudit \cite{wehrhan2025mlipaudit} test physical behaviour on fixed systems, and \citet{hanseroth2026certification} proposed probes with exactly known targets that need no reference data. Disagreement between independently trained models has been proposed as an error estimate \cite{liu2025heterogeneous}, with the known limitation that it cannot see errors the models share \cite{ryu2026risk}. For liquids, rigid-molecule volume scans of liquid configurations have been compared with DFT to test intermolecular interactions \cite{magdau2023volume,niblett2025transferability}.
+
+In this Letter we ask how far this programme can be taken: \emph{what can be learned about a foundation model's behaviour in long MD from probes that cost minutes and need no reference calculation?} We started from a suite of reference-free shape metrics for bond scans, found that most of them measure a region simulations never visit, and replaced them by metrics defined on what is thermally reachable. We then test every probe against simulations we ran ourselves: high-temperature stability runs on 46 molecules and constant-pressure simulations of four liquids. Where a prediction was written down before the corresponding simulation was run or analysed, the text says so and reports how it fared, including failures. The Appendices contain the protocols, the full metric definitions and all results.
+
+\textit{Probes and metrics}---A bond scan \cite{liu2026bsct} moves the smaller of the two fragments joined by a bond rigidly along the bond axis, taking the bond length $L$ from 0.5 to 2 times the sum of the covalent radii at 100 points. It yields the energy $E(L)$ and, from the analytic forces $\mathbf F_a$ on the moved atoms and the bond direction $\hat{\mathbf u}$, the slope
+\begin{equation}
+g(L)=\frac{dE}{dL}=-\sum_{a\in\text{moved}}\mathbf F_a\cdot\hat{\mathbf u}.
+\end{equation}
+The Force Smoothness Deviation (FSD) of Ref.~\cite{liu2026bsct} compares model and DFT forces along the scan,
+\begin{equation}
+\mathrm{FSD}=\max_L\left|\frac{d}{dL}\ln\frac{\lVert\Delta\mathbf F_{\mathrm{model}}\rVert^2}{\lVert\Delta\mathbf F_{\mathrm{DFT}}\rVert^2}\right|,
+\end{equation}
+where $\Delta\mathbf F$ is the change of the model's or the DFT forces from the DFT forces at the DFT minimum, and both squared norms are floored at 1\,eV$^2$\,\AA$^{-2}$ as in the reference implementation; it requires a DFT scan.
+
+Our starting point was a set of six shape metrics that need no reference: the residual of $E(L)$ from a smoothing filter (root mean square and maximum), the integrated squared third derivative, the rank correlation between $L$ and $E$ on each side of the minimum, an index of excess curvature on the stretch side, and the summed depth of spurious minima (definitions in Appendix~\hyperref[app:metrics]{B}). On twelve molecules (60 molecule--model pairs) the first of these, on the compression side, tracked the FSD with a rank correlation of 0.97. Table~\ref{tab:metrics} summarises what became of them. The decisive observation was that 99--100\% of the roughness came from points more than 5\,eV above the minimum, and that inside that range every model was as smooth as DFT. This led to three definitions.
+
+\emph{Thermal reach.} Along one coordinate, the largest energy excursion in $N_{\mathrm{eff}}$ effectively independent samples of a canonical ensemble is about $\kB T\ln N_{\mathrm{eff}}$. For the picosecond-scale simulations considered here $N_{\mathrm{eff}}\sim10^4$--$10^5$, and we take
+\begin{equation}
+\Er(T)=\kB T\ln 10^{5},\label{eq:reach}
+\end{equation}
+which is 0.30\,eV at 300\,K and 2.0, 3.0 and 5.0\,eV at 2{,}000, 3{,}000 and 5{,}000\,K. At half the bond length the repulsive wall lies 40--60\,eV above the minimum in the DFT reference and lower in the models (medians of 13--33\,eV for the OMol25-trained models on the scans of Appendix~\hyperref[app:scans]{C}).
+
+\emph{Reachable defect.} Walking away from the minimum at $L_0$ in either direction through scan points $L_1,L_2,\dots$, the depth and barrier of the largest energy drop are
+\begin{align}
+D&=\max_j\Bigl[\max_{i\le j}E(L_i)-E(L_j)\Bigr],\nonumber\\
+B&=\max_{i\le j^*}E(L_i)-E(L_0),
+\end{align}
+with $j^*$ the maximising index. A defect ($D>0.1$\,eV) is reachable at temperature $T$ if $B<\Er(T)$.
+
+\emph{Breakdown barrier.} Bond scans move whole fragments, stop at half the bond length and, in BSCT, include no bond to hydrogen. In a short-contact scan a single atom is moved along a straight line towards another atom, down to 0.05\,\AA. Walking inwards, the breakdown is the first point at which any atom feels a force above $10^3$\,\evA, the moved atom is pulled inwards by more than 50\,\evA, or the energy is not finite; $B^{*}$ is the highest energy met up to and including it. The breakdown is reachable if $B^{*}<\Er(T)$.
+
+Inside the window $W_T=\{L: E(L)-E(L_0)\le \Er(T)\}$ we also use the roughness of the slope relative to its size, $\rms_{W_T}[g-\mathcal S g]/\rms_{W_T}[g]$ with $\mathcal S$ a Savitzky--Golay filter, the consistency between $g$ and the numerical derivative of $E$, and the bond force constant $k=dg/dL$ at the minimum.
+
+Two further probes use several models at once. The \emph{committee deviation} of model $m$ for a quantity $q$ on a common configuration $x$ is
+\begin{equation}
+\delta_m(x)=\bigl|q_m(x)-\operatorname{median}_{m'\ne m}q_{m'}(x)\bigr|.
+\end{equation}
+The \emph{static box-volume scan} applies the same idea to a liquid: a box of about 600 atoms is packed at the experimental density and energy-minimised with one model (Appendix~\hyperref[app:methods]{A}), its volume is stepped from 0.70 to 1.25 times the experimental volume with rigid-molecule scaling and re-minimisation, and every model evaluates the same structures. We read off the cohesive energy per molecule and the virial pressure,
+\begin{equation}
+U_{\mathrm{coh}}=\frac{E_{\mathrm{box}}}{N}-E_{\mathrm{mol}},\qquad P=-\tfrac13\operatorname{tr}\boldsymbol\sigma .
+\end{equation}
+The geometric construction follows Refs.~\cite{magdau2023volume,niblett2025transferability}; here it is applied to relaxed configurations, without a DFT reference, and read through stress and cohesive energy.
+
+\begin{table}[b]
+\caption{The reference-free shape metrics we started from, and what replaced them.}\label{tab:metrics}
+\begin{ruledtabular}
+\begin{tabular}{L{2.5cm}L{5.6cm}}
+Initial metric & Outcome \\
+\hline
+Residual from a smooth curve (rms, max) & Tracks the FSD (0.97) because both measure the unreachable wall; at the DFT floor within 5\,eV. Kept only for the slope $g$ inside $W_T$ \\
+Integrated jerk & Dropped: DFT itself scores poorly \\
+Rank correlation of $L$ and $E$ & Dropped: contained in the defect criterion \\
+Excess stretch curvature & Dropped: DFT scores worse than most models \\
+Spurious minima & Kept, as the reachable defect $(D,B)$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\textit{Systems and simulations}---Six models were tested: UMA-S \cite{wood2025uma}, eSEN \cite{fu2025esen}, OrbMol (version 2) \cite{rhodes2025orbv3,orbmolv2}, MACE-OMol \cite{batatia2022mace,maceomol} and MACE-POLAR \cite{batatia2026macepolar}, all trained on OMol25 \cite{levine2025omol25} (OrbMol also on OPoly26 \cite{levine2025opoly26}), and MACE-OFF23-L \cite{kovacs2025maceoff}, trained on SPICE \cite{eastman2023spice}, which we identify with the SPICE-trained MACE baseline of Ref.~\cite{liu2026bsct} because it reproduces that baseline's FSD exactly. Bond scans were run on the 485 BSCT-SPICE molecules, which carry DFT energies and forces at every point \cite{liu2026bsct}, on the seven MD22 molecules \cite{chmiela2023md22}, and on four liquid molecules. Stability was tested by Langevin MD in vacuum at 2{,}000, 3{,}000 and 5{,}000\,K, the temperatures of Ref.~\cite{liu2026bsct}, with three seeds per molecule for 1\,ps each. A run is a \emph{blow-up} if its kinetic temperature exceeds 50{,}000\,K, a force exceeds $10^4$\,\evA{} or two atoms come within 0.2\,\AA; bond breaking, which is real chemistry at these temperatures, is not a failure. Water, methanol, acetonitrile and \ccl{} were simulated for 100\,ps at constant pressure with four models to obtain densities and enthalpies of vaporisation, $\dhvap$. Details are in Appendix~\hyperref[app:methods]{A}.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_scan_example.pdf}
+\caption{A bond scan (C--O bond of BSCT-SPICE molecule 38588) for the DFT reference and six models. Shaded: the energy range reachable at 5{,}000\,K, Eq.~\eqref{eq:reach}; dotted lines: the reach at 2{,}000, 3{,}000 and 5{,}000\,K. The axis is linear below 1\,eV and logarithmic above.}\label{fig:scan}
+\end{figure}
+
+\textit{Results: smoothness and accuracy}---Figure~\ref{fig:scan} shows one scan. Up to the reach at 3{,}000\,K the five OMol25-trained models are indistinguishable from each other and from the reference; they separate on the compression wall, tens of electronvolts up. MACE-OFF23-L departs earlier and its wall turns over below 5\,eV: a defect reachable at 5{,}000\,K. Over all 485 molecules (Fig.~\ref{fig:fsd} and Appendix~\hyperref[app:scans]{C}) the FSD separates the five OMol25-trained models by a factor of 11, through its compression half, while their force error within 1\,eV of the minimum is the same to 3\% (36--37\,\mevA). The rank correlation between the two is $+0.20$ across models and between $-0.13$ and $+0.18$ across scans within a model. For MACE-OFF23-L we obtain FSD values of 62.1, 62.1 and 12.3 for the full scan and its compression and stretch halves, identical to those reported in Ref.~\cite{liu2026bsct} for its SPICE-trained MACE baseline, which validates our implementation; like that work, we average over the nine bond types.
+
+\begin{figure*}[t]
+\includegraphics[width=0.78\textwidth]{fig_fsd_vs_error.pdf}
+\caption{The 485 BSCT-SPICE scans. (a) Force Smoothness Deviation over the full scan. (b) Force error against DFT within 1\,eV of the minimum; bars span the 10th to 90th percentile over molecules.}\label{fig:fsd}
+\end{figure*}
+
+\textit{Results: stability}---On the MD22 set, MACE-OMol has a bond scan on the double-walled nanotube that falls towards compression with no barrier, a defect reachable at any temperature; no other scan of the three models simulated has a defect behind a barrier below 6\,eV. All nine MACE-OMol nanotube runs blew up within 16\,fs and none of the other 180 runs did; the prediction for the nanotube was written after its relaxation and first three runs had failed, that for the other molecules before they were run. A flag based on far-wall roughness selects three other molecules, none of which failed, and misses the nanotube.
+
+On the 485 scans the DFT reference has no defect. The OMol25-trained models have no compression-side defect reachable at any of the three temperatures; MACE-OFF23-L has 76, all reachable only at 5{,}000\,K. We simulated 39 of these molecules, chosen from the scans in advance (Table~\ref{tab:stab}). MACE-OFF23-L blew up on 23 of them at 5{,}000\,K, on one at 3{,}000\,K and on none at 2{,}000\,K. None of the five OMol25-trained models blew up in any of 1{,}053 runs (OrbMol and MACE-OMol at all three temperatures; UMA-S, eSEN and MACE-POLAR at 5{,}000\,K).
+
+\begin{table}[b]
+\caption{Stability on 39 BSCT-SPICE molecules. Defects: compression-side defects reachable at 5{,}000\,K among 485 bond scans. $B^{*}_{\min}$: lowest breakdown barrier over 177 short-contact scans ($\Er=5.0$\,eV at 5{,}000\,K). Blown: molecules with at least one blow-up in three runs; a dash marks a temperature not run.}\label{tab:stab}
+\begin{ruledtabular}
+\begin{tabular}{lrrrccc}
+ & & & $B^{*}_{\min}$ & \multicolumn{3}{c}{Blown, of 39} \\
+Model & FSD & Defects & (eV) & 2\,kK & 3\,kK & 5\,kK \\
+\hline
+UMA-S & 18.5 & 0 & 44.7 & -- & -- & 0 \\
+OrbMol & 25.0 & 0 & 86.9 & 0 & 0 & 0 \\
+eSEN & 27.6 & 0 & 19.1 & -- & -- & 0 \\
+MACE-OFF23-L & 62.1 & 76 & 3.7 & 0 & 1 & 23 \\
+MACE-OMol & 111.4 & 0 & 18.2 & 0 & 0 & 0 \\
+MACE-POLAR & 210.6 & 0 & 12.8 & -- & -- & 0 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}[t]
+\includegraphics[width=0.78\textwidth]{fig_stability.pdf}
+\caption{Molecules that blew up at 5{,}000\,K, of 39, against (a) the smoothness score and (b) the lowest barrier in front of a short-range breakdown.}\label{fig:stab}
+\end{figure*}
+
+The smoothness score does not order the models by stability (Fig.~\ref{fig:stab}a): the two it rates least smooth are stable, and the only unstable model sits in the middle of its ranking, with stable models on either side. Reachability does, at the level of model and temperature: the model with reachable compression defects is the one that fails, and almost only at the temperature at which they become reachable (23 of 39 molecules at 5{,}000\,K, one at 3{,}000\,K). Stretch-side defects, which every model has, did not cause blow-ups: none of the 70 cases flagged only on the stretch side blew up.
+
+Reachability does not predict which molecule fails. Of the 16 molecules flagged for MACE-OFF23-L 9 blew up, but so did 14 of the other 23. The blow-ups are sudden: within one or two 0.2\,fs steps the kinetic temperature jumps from about 5{,}000\,K to between $5\times10^4$ and $2\times10^9$\,K, from geometries that were unremarkable 2\,fs earlier. This needs forces of at least $10^3$\,\evA{}, far beyond the 0.1--2.5\,eV defects of the heavy-atom bond scans. The short-contact scans locate the cause: MACE-OFF23-L has a breakdown on all 177 coordinates probed, at a median distance of 0.50\,\AA, where the force turns into a very large attraction, behind a barrier as low as 3.7\,eV on X--H bonds and H$\cdots$X contacts, below the reach at 5{,}000\,K and above that at 3{,}000\,K. The other models either keep a steep wall (OrbMol, $B^*_{\min}=87$\,eV) or break down only behind barriers of at least 12.8\,eV (Fig.~\ref{fig:stab}b and Appendix~\hyperref[app:contact]{D}). Because the breakdown criterion was fixed after these simulations, we registered one forward prediction from it, that MACE-POLAR, eSEN and UMA-S ($B^*_{\min}=12.8$, 19.1 and 44.7\,eV) do not blow up at 5{,}000\,K; all three were then run and none did, in 117 runs each.
+
+\textit{Results: comparing models}---On the 485 scans the committee deviation of the forces near the minimum is uncorrelated with the true error (rank correlation $+0.09$ over 2{,}425 scan--model pairs), because the error there is common to the models: they agree with each other to 7\,\mevA{} and differ from the reference by 37. The deviation does identify the model that departs from the others: the committee outlier is the model with the largest error in 47\%, 64\% and 87\% of scans in the energy shells below 1\,eV, 1--5\,eV and 5--20\,eV, against 20\% by chance. Comparison between models finds the outlier; it cannot estimate an error they share.
+
+\textit{Results: liquids}---Near equilibrium the models share one intramolecular potential: each model's bond force constant is within 1\% of the five-model mean on 24 of 25 MD22 scans and within 0.4\% on the bonds of the four liquid molecules. The liquids nevertheless differ (Appendix~\hyperref[app:liquids]{E}): simulated density errors range from $-18\%$ to $+14\%$. Bond-scan metrics do not account for the liquid errors. After removing liquid and model means, their rank correlations with the density and $\dhvap$ errors over the 16 model--liquid pairs are at most 0.46, except for the depth of the largest energy drop in a scan ($-0.72$ against the $\dhvap$ error); that drop is non-zero almost only for the MACE models, lies on the far wall behind barriers above 12\,eV, and with four liquids we cannot tell whether its link to their weaker cohesion is more than coincidence (Appendix~\hyperref[app:liquids]{E}). A rigid-dimer probe failed its registered prediction on 62 liquids with published densities \cite{batatia2026macepolar}: no dimer quantity correlates with the density error beyond 0.12 ($n=186$). In water and methanol the four models differ from each other by at most 2 and 5\% but are all 9--14\% too dense, an error common to the functional family that no comparison between them can reveal.
+
+The static box-volume scan does carry bulk information (Fig.~\ref{fig:liquids}b). In 25 minutes on one A100, against about 36 hours each on an A100 and an L4 for the simulations, its cohesive energies reproduce the differences between models in the simulated $\dhvap$: the rank correlation over 16 pairs, after removing each liquid's mean, is 0.95 (0.8--1.0 within each liquid), independently of which model built the boxes. The static differences are about two thirds of the simulated ones. The static pressure orders the densities between models (8 of the 9 pairs that the simulations resolve, a subset chosen after the fact) but not their absolute error, which requires thermal configurations.
+
+\begin{figure*}[t]
+\includegraphics[width=0.8\textwidth]{fig_liquids.pdf}
+\caption{(a) Error in the simulated enthalpy of vaporisation; open symbols are the MACE models' single-precision values, drawn where they differ by more than one percentage point; the shift is large only for \ccl. (b) Cohesion of each model relative to the four-model mean of the same liquid, from the static box-volume scan and from simulation.}\label{fig:liquids}
+\end{figure*}
+
+\textit{Results: single precision}---In our first analysis both MACE models appeared to overbind liquid \ccl{} by 41\% and 59\%, with normal density, structure and forces. The cause is arithmetic. MACE sums the isolated-atom reference energies of all atoms in the working precision. Adding $N$ terms into a partial sum of magnitude $|E|$ in a format of relative spacing $\epsilon$ can accumulate an error up to
+\begin{equation}
+|\delta E|\lesssim \tfrac12 N\epsilon|E| ,
+\end{equation}
+which for a 600-atom \ccl{} box ($|E|\approx6\times10^{6}$\,eV, $\epsilon=2^{-23}$) is of order $10^{2}$\,eV. We measure $-14$\,eV (MACE-OMol) and $-30$\,eV (MACE-POLAR), that is $-0.12$ and $-0.25$\,eV per molecule, constant across volumes and trajectory frames and therefore without effect on forces or stress, but entering $\dhvap$ in full. In double precision $\dhvap$ of \ccl{} changes from 45.7 to 34.1 and from 51.5 to 27.0\,kJ\,mol$^{-1}$ (experiment 32.4), and the two MACE models go from the largest mean error in $\dhvap$ over the four liquids to the smallest (Fig.~\ref{fig:liquids}a). UMA-S, eSEN and OrbMol are unaffected. A second, smaller effect of the same origin is that kinks of a few meV in the MACE energy curves are rounding: they vanish in double precision and are absent from the forces (Appendix~\hyperref[app:precision]{F}). The FSD, being force-based, is identical in both precisions.
+
+\textit{Conclusions}---Probes that cost minutes and need no reference calculation can tell, before a simulation is run, whether a foundation potential has a short-range breakdown within thermal reach, and which of several models is the outlier for a molecule or liquid. They cannot tell whether a model is accurate: an error that is smooth, physically plausible and shared leaves no trace in any of them, and accuracy needs an anchor, the least expensive being a tabulated experimental scalar. Our results support the premise of Ref.~\cite{liu2026bsct} that a bond scan contains information about stability, and locate it in whether a pathology is thermally reachable rather than in the smoothness of the scan as a whole; the reach, Eq.~\eqref{eq:reach}, gives a temperature-dependent criterion for where a scan should stop. The evidence is a clean separation rather than a statistic: six models, two molecule sets, two failing cases, four liquids. Whether a metric learned over many models could extract accuracy from scans is open; the near-identity of the models' bond curves suggests that for models trained on the same data the information is not there to be learned. Finally, cohesive energies of periodic boxes should be evaluated in double precision.
+
+\textit{Data availability}---The scripts and the result files behind every figure and table are available at \url{https://github.com/aaryannaidu/mlip-md-probes}.
+
+\bibliography{references}
+
+\clearpage
+\onecolumngrid
+
+\FloatBarrier
+\section*{Appendix A: Models, software and simulation protocols}\label{app:methods}
+
+\begin{table}[h]
+\caption{Models. All were used as distributed, with total charge 0 and spin multiplicity 1.}\label{tab:models}
+\begin{ruledtabular}
+\begin{tabular}{L{2.7cm}L{6.1cm}L{5.0cm}L{2.4cm}}
+Short name & Checkpoint & Training data and level & Reference \\
+\hline
+UMA-S & \texttt{uma-s-1p1}, OMol task head & OMol25 (\wb-V/def2-TZVPD) and other datasets & \cite{wood2025uma} \\
+eSEN & eSEN-sm-conserving & OMol25 & \cite{fu2025esen,levine2025omol25} \\
+OrbMol & OrbMol-v2 (\texttt{orbmol\_v2}), with learned charges and long-range Coulomb & OMol25 and OPoly26 & \cite{rhodes2025orbv3,orbmolv2,levine2025opoly26} \\
+MACE-OMol & MACE-OMol extra large & OMol25 & \cite{batatia2022mace,maceomol} \\
+MACE-POLAR & MACE-POLAR-1-L & OMol25 & \cite{batatia2026macepolar} \\
+MACE-OFF23-L & MACE-OFF23 large & SPICE, \wb-D3(BJ)/def2-TZVPPD & \cite{kovacs2025maceoff} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\emph{Software.} The models are listed in Table~\ref{tab:models}. Batched evaluation through TorchSim \cite{torchsim} 0.6.2 or ASE \cite{larsen2017ase}, with \texttt{mace-torch} 0.3.16 (git commit \texttt{4d2da09}, cuEquivariance 0.10.0), \texttt{fairchem-core} 2.20.0 and \texttt{orb-models} 0.7.0, on single NVIDIA A100 and L4 GPUs; these versions apply to everything except the initial twelve-molecule study, which used earlier releases. Single precision unless stated: the MACE models were evaluated in double precision on the 485 scans (their FSD and force errors are the same in single precision), MACE-POLAR also on the MD22 scans, on S66x8 and in the initial twelve-molecule study, and the MACE liquid energies were computed in single precision and corrected as described in Appendix~\hyperref[app:precision]{F}. The levels of theory are those of Refs.~\cite{mardirossian2016wb97mv,najibi2018wb97md3bj}. The TorchSim wrappers for the Orb and FairChem models default to spin 0 when none is supplied, which shifts energies by up to 1.5\,eV; charge and spin were always set explicitly.
+
+\emph{Bond-scan sets.} (i) BSCT-SPICE: 485 molecules of 5--50 atoms with C--C, C--N, C--O, C--S, C--P, N--N, N--O, N--P and O--P bonds and \wb-D3(BJ)/def2-TZVPPD reference energies and forces \cite{liu2026bsct}; published geometries and reference data, our evaluation code. (ii) MD22: the lowest-energy frame of each of the seven molecules (42--370 atoms) \cite{chmiela2023md22}, one non-ring bond per element pair, 25 scans. (iii) Water, methanol, acetonitrile and \ccl: one bond per element pair, 8 scans.
+
+\emph{Short-contact scans.} For each of the 39 molecules of the stability set, starting from its DFT-minimum geometry (the same for every model): for each heavy element bonded to hydrogen, the X--H bond nearest the centre of mass; the closest H$\cdots$H pair; the closest non-bonded H$\cdots$X pair; and the closest non-bonded X$\cdots$X pair. In all, 177 scans of 120 points (40 of them below 0.6\,\AA) from 0.05\,\AA{} to the initial separation, or for X--H bonds to twice the sum of the covalent radii.
+
+\emph{Stability simulations.} Each model relaxes the molecules (FIRE \cite{bitzek2006fire}, at most 300 steps). Langevin dynamics (friction 5\,ps$^{-1}$) is then run for 1\,ps at 2{,}000, 3{,}000 and 5{,}000\,K with time steps of 0.25, 0.25 and 0.2\,fs, three velocity seeds, each stage from the relaxed geometry. A run that trips a guard is counted once as a blow-up and restarted from the relaxed geometry with new velocities. Temperature is checked every step, forces and distances every 10 steps. Sets: the seven MD22 molecules (MACE-OMol, OrbMol, MACE-POLAR; 63 runs per model); and 39 BSCT-SPICE molecules chosen before any simulation of them, namely the 16 with the deepest compression-side defects of MACE-OFF23-L reachable at 5{,}000\,K, 7 with a stretch-side defect reachable at 2{,}000\,K for an OMol25-trained model, and 16 controls with no reachable defect for any model (MACE-OFF23-L, OrbMol, MACE-OMol at all temperatures; UMA-S, eSEN and MACE-POLAR at 5{,}000\,K; 117 runs per model and temperature).
+
+\emph{Non-covalent probes.} Interaction energies on the 528 points of S66x8 \cite{rezac2011s66x8,brauer2016s66x8} in the DESRES distribution \cite{donchev2021des,donchev2021dess66x8}. A rigid-dimer probe on the 62 liquids of Ref.~\cite{batatia2026macepolar}: 48 relative orientations at 20 closest-contact distances per molecule, identical for all models.
+
+\emph{Liquid simulations.} Boxes of about 600 atoms (200 water, 100 methanol, 100 acetonitrile, 120 \ccl{} molecules) built by random insertion of one RDKit/MMFF94 conformer \cite{landrum_rdkit,halgren1996mmff} at 0.75 of the experimental density; relaxation; compression to the experimental density over 5\,ps and 5\,ps more at it (Langevin, 298\,K); 100\,ps at 1\,atm with stochastic cell rescaling \cite{bernetti2020crescale} and velocity rescaling \cite{bussi2007vrescale}. Time step 2\,fs with hydrogen mass 4\,u, validated on OrbMol water (30\,ps) against 1\,fs with hydrogen mass 2.014\,u. Langevin friction 1\,ps$^{-1}$ during compression and equilibration; thermostat and barostat time constants 0.1 and 1\,ps; molecules inserted no closer than the larger of 1.7\,\AA{} and 0.75 times the sum of van der Waals radii. Averages over the last 50\,ps. $\dhvap=\langle U_{\mathrm{gas}}\rangle-\langle U_{\mathrm{liq}}\rangle/N+RT$, gas phase from 32 isolated molecules (10\,ps of Langevin dynamics, friction 5\,ps$^{-1}$, averaged after 2\,ps). All models share the starting box and random seeds, which correlates their fluctuations: comparisons between models are sharpened, and absolute densities carry a common uncertainty of about $\pm0.015$\,g\,cm$^{-3}$. Boxes here and in the volume scan were set up at 0.997\,g\,cm$^{-3}$ for water and at the densities tabulated in Ref.~\cite{batatia2026macepolar} for the others (0.791, 0.786 and 1.594\,g\,cm$^{-3}$), which we call experimental in the protocols; for methanol, acetonitrile and \ccl{} these exceed the 298\,K values against which the simulations are compared (Table~\ref{tab:liquids}) by 0.6, 1.2 and 0.6\%. The densities are equilibrated at constant pressure and should not depend on this starting value; we did not test it.
+
+\emph{Static box-volume scan.} Same builder; minimisation with OrbMol (FIRE, 200 steps), rigid-molecule compression to the experimental density in five stages of 50 steps and 400 further steps; 12 volumes from 0.70 to 1.25 times the experimental volume with 100 minimisation steps at each, leaving largest forces of 0.02--0.23\,\evA; two packings. Repeated with MACE-OMol-built boxes for one packing. Related inherent-structure equations of state: Refs.~\cite{roberts1999inherent,lanave2002pel}.
+
+\FloatBarrier
+\section*{Appendix B: Metric definitions}\label{app:metrics}
+
+\emph{Initial suite}, computed separately on the compression ($L\le L_0$) and stretch ($L\ge L_0$) sides of a scan, with $\mathcal S$ a Savitzky--Golay filter (nine points, cubic) and primes denoting derivatives of a smoothing spline of $E(L)$:
+\begin{align}
+R &=\rms\bigl[E-\mathcal SE\bigr], & M&=\max\bigl|E-\mathcal SE\bigr|,\\
+J &=\int\bigl(E'''\bigr)^2dL, & \rho_s&=\text{rank correlation of }(L_i,E_i),\\
+H &=\int_{L_0}^{L_{\max}}\max(0,E'')\,w^2\,dL, & w&=\frac{L-L_0}{L_{\max}-L_0},
+\end{align}
+and $S=\sum_k p_k$, the summed persistence of local minima other than the global one whose persistence $p_k$ (depth below the lower of the two enclosing maxima) exceeds 0.03\,eV, with the threshold raised by up to 0.12\,eV towards the stretched end.
+
+\emph{Thermal-window suite.} With $W_T$ the contiguous set of scan points around $L_0$ with $E-E(L_0)\le\Er(T)$:
+\begin{align}
+R^{F}_T&=\frac{\rms_{W_T}[g-\mathcal Sg]}{\rms_{W_T}[g]}, &
+C_T&=\frac{\rms_{W_T}\bigl[g-dE/dL|_{\mathrm{num}}\bigr]}{\rms_{W_T}\bigl[dE/dL|_{\mathrm{num}}\bigr]},
+\end{align}
+the defect depth and barrier $(D,B)$ of the main text on each side, the bond length and force constant from the zero and slope of $g$ at the minimum and the corresponding local-mode wavenumber $\tilde\nu=(2\pi c)^{-1}\sqrt{k/\mu}$, compared with textbook group-frequency ranges, the wall height $E(0.5\,r_{\mathrm{cov}})-E(L_0)$ and the apparent dissociation energy $E(2\,r_{\mathrm{cov}})-E(L_0)$. Table~\ref{tab:verdicts} summarises what each metric showed.
+
+\begin{table}[h]
+\caption{Outcome of each metric. ``Tracks'' refers to simulation outcomes or DFT-referenced error.}\label{tab:verdicts}
+\begin{ruledtabular}
+\begin{tabular}{L{4.2cm}L{11.5cm}}
+Metric & Finding \\
+\hline
+$R$, $M$ on the energy & 99--100\% of the signal from points more than 5\,eV above the minimum; within 5\,eV all models at the DFT floor ($7$--$11\times10^{-4}$\,eV, DFT $7\times10^{-4}$\,eV); near the minimum dominated by single-precision rounding for the MACE models \\
+$J$ & Set by the wall-dominated energy range; DFT curves score $\sim10^{6}$ \\
+$\rho_s$ & Detects only what $(D,B)$ detects, without the barrier \\
+$H$ & Restricted-singlet DFT scores 0.24, above most models \\
+$S$ & Useful once reported with its barrier and a threshold above rounding noise ($\ge0.1$\,eV): the reachable defect \\
+FSD \cite{liu2026bsct} & Needs DFT; dominated by the compression wall; does not track accuracy within 1\,eV or stability \\
+$R^F_T$ & $2$--$6\times10^{-4}$ for all models: no model has a rough potential inside the window \\
+$C_T$ & 0.25--0.5\% for UMA-S, eSEN, OrbMol; 1--2\% for the MACE models in single precision, from rounding of $E$ \\
+$k$, $\tilde\nu$ & Within 1\% of the mean of the models on 24 of 25 MD22 scans; the harmonic wavenumbers lie about 150\,cm$^{-1}$ above the observed X--H bands, as expected: a sanity check, not a discriminator \\
+Wall height & MD22 medians 12--13\,eV for the MACE models against 20--26\,eV (485 scans: 13--18 against 25--33\,eV); the softer-walled models break 30--40\% more bonds at 5{,}000\,K on MD22 \\
+$(D,B)$, $B^{*}$ & Identify the unstable model and, with one exception, the temperature at which it fails; do not rank molecules \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\FloatBarrier
+\section*{Appendix C: Bond scans: full results}\label{app:scans}
+
+\begin{table}[h]
+\caption{The 485 BSCT-SPICE scans. FSD in \AA$^{-1}$, averaged over the nine bond types as in Ref.~\cite{liu2026bsct} (the MACE-OFF23-L row reproduces the values published there). MACE models in double precision. Errors are averaged over molecules and are mean absolute deviations from the DFT reference over points within the stated energy of the reference minimum.}\label{tab:scan485}
+\begin{ruledtabular}
+\begin{tabular}{lrrrrrr}
+ & \multicolumn{3}{c}{FSD} & \multicolumn{2}{c}{Force error (\mevA)} & Energy error (meV) \\
+Model & full & compress & stretch & $\le1$\,eV & $\le5$\,eV & $\le1$\,eV \\
+\hline
+UMA-S & 18.5 & 13.2 & 13.6 & 36.6 & 68.1 & 4.7 \\
+eSEN & 27.6 & 27.6 & 7.8 & 36.2 & 64.3 & 4.5 \\
+OrbMol & 25.0 & 24.8 & 9.7 & 37.4 & 70.3 & 4.9 \\
+MACE-OMol & 111.4 & 111.4 & 6.8 & 37.1 & 65.6 & 5.1 \\
+MACE-POLAR & 210.6 & 210.6 & 7.0 & 37.1 & 65.6 & 4.5 \\
+MACE-OFF23-L & 62.1 & 62.1 & 12.3 & 31.5 & 168.3 & 25.9 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:scan485} gives the full results. The five OMol25-trained models differ from the reference by a nearly uniform 36--37\,\mevA, similar at the minimum-energy frame alone and for almost every bond type, and only slightly larger on the bond atoms (38--41\,\mevA) than elsewhere (36--37\,\mevA). The reference is internally consistent (its forces integrate to its energies within 0.2\%) and was computed with a different dispersion correction and basis set from the models' training data. The present data cannot separate a shared model error from this difference in level of theory; MACE-OFF23-L, trained at the reference level, has 31.5\,\mevA.
+
+\begin{table}[h]
+\caption{Committee deviation of the forces against the true force error on the 485 scans (five OMol25-trained models, 2{,}425 pairs), by energy above the reference minimum. Last column: chance is 20\%.}\label{tab:committee}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Energy shell & Deviation / error (\mevA) & Rank corr.\ (raw) & Rank corr.\ (scan mean removed) & Outlier is worst model \\
+\hline
+$\le1$\,eV & 7 / 37 & $+0.09$ & $+0.45$ & 47\% \\
+1--5\,eV & 26 / 80 & $+0.49$ & $+0.61$ & 64\% \\
+5--20\,eV & 530 / 655 & $+0.54$ & $+0.36$ & 87\% \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:committee} resolves the committee comparison by energy. An earlier estimate on 60 scan--model pairs gave a rank correlation of 0.5--0.65 near the minimum; it did not survive the larger sample. On S66x8 all models are within 0.11--0.14\,kcal\,mol$^{-1}$ of CCSD(T), the per-point correlation between deviation and error is 0.22--0.53, and a model's mean deviation does not predict its mean error.
+
+\emph{Reachable defects on the 485 scans.} DFT: none. Compression side: none for the OMol25-trained models; MACE-OFF23-L 0, 0 and 76 at 2{,}000, 3{,}000 and 5{,}000\,K. Stretch side at the same temperatures: UMA-S 8, 19, 61; eSEN 8, 18, 52; OrbMol 7, 19, 54; MACE-OMol 4, 13, 29; MACE-POLAR 4, 17, 32; MACE-OFF23-L 4, 43, 193. Within the 0.3\,eV reach of 300\,K there is one shallow stretch-side defect among the 2{,}910 scan--model pairs.
+
+\begin{table}[h]
+\caption{Stability simulations on the seven MD22 molecules: blow-ups out of 21 runs per temperature. On the six molecules on which no model blew up, 284 (MACE-OMol), 266 (MACE-POLAR) and 205 (OrbMol) bonds remained broken after 1\,ps at 5{,}000\,K, of the same types in the same molecules.}\label{tab:md22}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Model & 2{,}000\,K & 3{,}000\,K & 5{,}000\,K \\
+\hline
+MACE-OMol & 3 (nanotube) & 3 (nanotube) & 3 (nanotube) \\
+OrbMol & 0 & 0 & 0 \\
+MACE-POLAR & 0 & 0 & 0 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+MACE-OMol produces forces of up to 2{,}809\,\evA{} on the nanotube at its starting geometry (4--5\,\evA{} for the other models), identically in single and double precision. Table~\ref{tab:md22} lists the outcomes. MACE-POLAR has compression-side defects 0.2--78\,eV deep on six of the seven molecules, all behind barriers of 12--144\,eV; these were correctly predicted not to matter. A flag on far-wall roughness above ten times the median gives 0 correct, 9 false and 3 missed cases over the 63 model--molecule--temperature cells, against 3, 0 and 0 for the reachable-defect criterion.
+
+\emph{Near-equilibrium agreement.} On the eight bonds of the liquid molecules the five OMol25-trained models agree on the force constant within 0.2--0.4\%, on the cubic anharmonicity within 1--2\%, and on the force that a stretched bond transmits to the other atoms to three significant figures.
+
+\FloatBarrier
+\section*{Appendix D: Short-contact scans}\label{app:contact}
+
+\begin{figure}[h]
+\includegraphics[width=0.62\textwidth]{fig_barriers.pdf}
+\caption{Barrier $B^*$ in front of each model's short-range breakdown, on the short-contact scans on which that model breaks down (Table~\ref{tab:contact}); five MACE-POLAR barriers above 300\,eV (up to $9.4\times10^3$\,eV) lie off the scale. Dotted lines: thermal reach at the three simulation temperatures.}\label{fig:barriers}
+\end{figure}
+
+\begin{table}[h]
+\caption{Short-contact scans of the 39 molecules (177 per model).}\label{tab:contact}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Model & Scans with a breakdown & Median distance by probe type (\AA) & $B^*_{\min}$ (eV) & Reachable at 2 / 3 / 5\,kK \\
+\hline
+OrbMol & 177 & 0.17--0.34 & 86.9 & 0 / 0 / 0 \\
+UMA-S & 162 & 0.08--0.20 & 44.7 & 0 / 0 / 0 \\
+eSEN & 137 & 0.10--0.20 & 19.1 & 0 / 0 / 0 \\
+MACE-OMol & 32 & 0.22--0.80 & 18.2 & 0 / 0 / 0 \\
+MACE-POLAR & 75 & 0.49--0.87 & 12.8 & 0 / 0 / 0 \\
+MACE-OFF23-L & 177 & 0.45--0.53 & 3.7 & 0 / 0 / 18 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Figure~\ref{fig:barriers} and Table~\ref{tab:contact} summarise the scans. Results for MACE-OFF23-L are identical in double precision. At the molecule level the lowest $B^*$ does not predict which molecules blow up (area under the curve 0.45 at 5{,}000\,K), and neither does the bond-scan flag (0.52): of the 23 molecules that blew up, 14 have no reachable breakdown on the coordinates probed. Before each blow-up the closest atom pair recorded was 0.48--0.95\,\AA{} and the largest force 5--21\,\evA.
+
+\FloatBarrier
+\section*{Appendix E: Liquids}\label{app:liquids}
+
+\begin{table}[h]
+\caption{Liquid densities $\rho$ (g\,cm$^{-3}$) and enthalpies of vaporisation $\dhvap$ (kJ\,mol$^{-1}$) from 100\,ps NPT simulations at 298\,K. MACE enthalpies are in double-precision equivalent (Appendix~\hyperref[app:precision]{F}). Experimental values at 298.15\,K: densities from Refs.~\cite{wagner2002iapws,kijevcanin2007methanol,grande2009acetonitrile,markarian2009ccl4} and $\dhvap$ from Refs.~\cite{cox1989codata,nistwebbook,putnam1965acetonitrile,hildenbrand1959ccl4} (water, methanol, acetonitrile, \ccl{}; for methanol the average of 11 measurements, $37.6\pm0.5$).}\label{tab:liquids}
+\begin{ruledtabular}
+\begin{tabular}{lrrrrrrrrrr}
+ & \multicolumn{2}{c}{Experiment} & \multicolumn{2}{c}{UMA-S} & \multicolumn{2}{c}{OrbMol} & \multicolumn{2}{c}{MACE-OMol} & \multicolumn{2}{c}{MACE-POLAR} \\
+Liquid & $\rho$ & $\dhvap$ & $\rho$ & $\dhvap$ & $\rho$ & $\dhvap$ & $\rho$ & $\dhvap$ & $\rho$ & $\dhvap$ \\
+\hline
+Water & 0.9970 & 44.0 & 1.102 & 48.0 & 1.092 & 47.8 & 1.093 & 47.3 & 1.083 & 46.8 \\
+Methanol & 0.7866 & 37.6 & 0.855 & 40.1 & 0.875 & 39.6 & 0.893 & 40.5 & 0.875 & 38.6 \\
+Acetonitrile & 0.7767 & 33.2 & 0.860 & 37.8 & 0.860 & 36.7 & 0.639 & 29.8 & 0.770 & 32.6 \\
+\ccl{} & 1.5844 & 32.4 & 1.710 & 36.8 & 1.701 & 36.1 & 1.637 & 34.1 & 1.629 & 27.0 \\
+Mean $|$error$|$ (\%) & & & 9.4 & 10.8 & 9.7 & 9.0 & 11.1 & 7.6 & 5.9 & 6.9 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Where densities have been published for the same models \cite{batatia2026macepolar}, ours are lower on average by 0.007--0.022\,g\,cm$^{-3}$ per model (from $-0.040$ to $+0.016$ for individual liquids), with the same ordering. Other condensed-phase tests of such models: Refs.~\cite{picha2025condensed,eastman2026nutmeg15}; small energy corrections are known to move liquid properties appreciably \cite{wang2026subtle}.
+
+\emph{Scans against liquid errors.} We compared seven bond-scan metrics of the liquid molecules (committee deviation, force and energy roughness, depth of the largest energy drop, softest wall, apparent dissociation energy, force-constant deviation) with the signed and absolute density and $\dhvap$ errors of the 16 model--liquid pairs (double-precision MACE enthalpies, 298\,K densities). Without centring, the largest rank correlation is 0.57 (softest wall against the absolute density error), which follows model family. After removing the mean of each liquid and each model it is at most 0.46, except for the depth of the largest drop: $-0.72$ against the signed $\dhvap$ error and $-0.51$ against the signed density error, and between $-0.72$ and $-0.91$ when any one liquid or model is left out. The drops behind it are 0.6--11.6\,eV for MACE-OMol and 1.4\,eV to $8.6\times10^3$\,eV for MACE-POLAR in methanol, acetonitrile and \ccl{}, on the far wall behind barriers above 12\,eV and never reached in the simulations, and they coincide with the liquids in which these models are least cohesive. We see no mechanism linking the two, but four liquids cannot exclude one. The ordering of the five models by full-scan smoothness is nearly opposite to their ordering by S66x8 accuracy (rank correlation $-0.70$ for the roughness on the initial twelve molecules, $-0.60$ for the FSD of the 485 scans). For the dimer probe we predicted that more attractive dimers give a denser liquid; over 62 liquids and three models, with the experimental densities tabulated in Ref.~\cite{batatia2026macepolar} (for the three liquids we checked, 0.6--1.2\% above their 298\,K values, a shift shared by all models), the correlation had the wrong sign ($+0.17$), no dimer quantity (second virial coefficient, well depth, contact energy, long-range tail, deviation between models) correlated with the density error beyond 0.12 ($n=186$), and a six-feature linear fit reached 0.22 on held-out liquids.
+
+\emph{Static box-volume scan.} Cost: 20 minutes to build and 3.5 minutes to evaluate for four liquids, two packings and five models on one A100, against about 36 hours on each of an A100 and an L4 for the simulations. Cohesion: rank correlation with the simulated liquid--gas energy difference 0.95 over 16 pairs after removing liquid means; within liquids 0.8, 0.8, 1.0, 1.0; slope of simulated against static differences 1.48. The scan isolates MACE-POLAR in \ccl{} ($+0.067$\,eV per molecule less cohesive than the others), the model whose simulated $\dhvap$ of \ccl{} is furthest from experiment ($-17\%$). Cohesion differences agree within 0.003\,eV per molecule between OrbMol-built and MACE-OMol-built boxes (compared in single precision, where the reference-energy offset is the same for both). As an absolute estimate, $-U_{\mathrm{coh}}$ is 0.92--1.26 times the experimental $\dhvap-RT$. Shape of the equation of state: third-order Birch--Murnaghan fits \cite{birch1947} leave residuals of 0.5--6.5\,meV per molecule and give bulk moduli 2.5--5 times the experimental liquid values and pressure derivatives of 3--8, similar for all models except that MACE-OMol is 15--20\% softer than the others in \ccl.
+
+\emph{Pressure.} The registered prediction that the zero of each model's static pressure--volume curve would rank the simulated densities and give the direction of their error failed: a minimised box has no thermal pressure, and no single correction worked across liquids. Relative to the other models, the static pressure at the experimental volume has a rank correlation of $-0.66$ with the density error after removing liquid means, and the right sign in 8 of the 9 pairs whose simulated densities differ by more than the simulation noise (a subset chosen after the fact). With thermal configurations the direction is recovered: when every model evaluates the virial pressure on common constant-volume frames at the experimental density, it gives the direction of that model's density error in all 16 pairs (negative pressure for a model that is too dense). The link between pressure and density has been used before to correct a model \cite{gong2025bamboo}.
+
+\FloatBarrier
+\section*{Appendix F: Numerical precision and periodic invariance}\label{app:precision}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{fig_float64.pdf}
+\caption{C--Cl scan of \ccl{} with the two MACE models in single and double precision, within 5\,eV of the minimum: (a) energy; (b) residual of the energy from a smooth curve (Savitzky--Golay filter, 9 points, cubic); (c, d) the same residual for the slope obtained from the energies and from the analytic forces.}\label{fig:float}
+\end{figure}
+
+\emph{Kinks.} The amplitude of the kinks in the MACE energy curves (Fig.~\ref{fig:float}) scales with the magnitude of the total energy (log--log slopes 0.80 and 0.89, where 1 is pure rounding), they are uncorrelated from point to point, and they are absent from the analytic forces. In double precision the roughness of the slope obtained from energies, relative to that from forces, drops from 2.9 and 3.8 to 0.9 and 0.8. This agrees with Ref.~\cite{kaser2023precision}. The far repulsive wall of MACE-POLAR, where its energy spikes by $10^{3}$--$10^{4}$\,eV, is present in both precisions with heights that differ by up to 2{,}500\,eV.
+
+\begin{table}[h]
+\caption{Single-precision error of the energy of a 600-atom box, $E_{\mathrm{float32}}-E_{\mathrm{float64}}$, per molecule (meV), and the enthalpy of vaporisation of \ccl{} (kJ\,mol$^{-1}$; experiment 32.4).}\label{tab:precision}
+\begin{ruledtabular}
+\begin{tabular}{lrrrrrr}
+ & \multicolumn{4}{c}{Error per molecule (meV)} & \multicolumn{2}{c}{$\dhvap$ of \ccl{}} \\
+Model & water & methanol & acetonitrile & \ccl{} & single & double \\
+\hline
+MACE-OMol & $+1.4$ & $+7.1$ & $+3.5$ & $-118$ & 45.7 & 34.1 \\
+MACE-POLAR & $-5.2$ & $+1.4$ & $+4.2$ & $-254$ & 51.5 & 27.0 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\emph{Reference energies.} Table~\ref{tab:precision} gives the error for each liquid. It is constant within $\pm0.6$\,eV across volumes from 0.9 to 1.1 times the experimental volume, two packings and trajectory frames, and leaves the pressure unchanged within 0.2\,bar. Supercells of the same box change the MACE energy per cell by 43--165\,eV for \ccl{} and by 0.6--8\,eV for the other liquids; UMA-S and eSEN agree exactly and OrbMol within 0.02\,eV. We observed the effect for one heavy-atom liquid and one box size and have not mapped its dependence on either.
+
+\emph{Periodic invariance.} Prompted by Ref.~\cite{hanseroth2026certification}, eight liquid boxes were evaluated under translation, atom permutation, an equivalent choice of cell vectors, rotation, and $2\times1\times1$ and $2\times2\times2$ supercells. UMA-S (\texttt{1p1}) and eSEN are invariant (forces within 1.4\,\mevA, stress within 1\,bar). The MACE models are invariant in forces and stress (7\,\mevA, 23\,bar). OrbMol is not invariant in dense boxes: a rigid translation changes forces by up to 0.9\,\evA{} (root mean square up to 0.12\,\evA) and the pressure by up to 85\,bar, independently of the neighbour-search method; the cause is not identified (OrbMol-v2 includes a long-range Coulomb term, which we did not test separately).
+
+\end{document}

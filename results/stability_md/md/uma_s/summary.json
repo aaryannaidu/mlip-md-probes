@@ -1,0 +1,15 @@
+{
+ "T5000": {
+  "stage": "T5000",
+  "T_target": 5000.0,
+  "wall_s": 9206.9,
+  "mean_T_second_half": 4886.6,
+  "n_guarded": 0,
+  "guarded_molecules": [],
+  "median_max_T_jump_10fs": 2395.1,
+  "max_T_jump_10fs": 5876.6,
+  "min_pair_distance_A": 0.485,
+  "systems_with_broken_bond": 115,
+  "systems_with_new_contact": 93
+ }
+}

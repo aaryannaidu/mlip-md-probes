@@ -1,0 +1,6 @@
+orbmol_v2/acetonitrile C-C: first peak 3.83 A, height 1.40
+orbmol_v2/acetonitrile C-H: first peak 3.49 A, height 1.02
+orbmol_v2/acetonitrile C-N: first peak 3.43 A, height 1.83
+orbmol_v2/acetonitrile H-H: first peak 4.29 A, height 1.06
+orbmol_v2/acetonitrile H-N: first peak 2.79 A, height 1.33
+orbmol_v2/acetonitrile N-N: first peak 3.71 A, height 1.32

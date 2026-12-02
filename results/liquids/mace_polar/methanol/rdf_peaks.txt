@@ -1,0 +1,6 @@
+mace_polar/methanol C-C: first peak 3.83 A, height 1.93
+mace_polar/methanol C-H: first peak 3.33 A, height 1.08
+mace_polar/methanol C-O: first peak 3.49 A, height 1.90
+mace_polar/methanol H-H: first peak 3.85 A, height 1.04
+mace_polar/methanol H-O: first peak 3.37 A, height 1.04
+mace_polar/methanol O-O: first peak 2.75 A, height 3.31

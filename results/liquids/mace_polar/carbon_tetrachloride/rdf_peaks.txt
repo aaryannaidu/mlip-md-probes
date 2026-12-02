@@ -1,0 +1,3 @@
+mace_polar/carbon_tetrachloride C-C: first peak 5.63 A, height 2.25
+mace_polar/carbon_tetrachloride C-Cl: first peak 4.93 A, height 1.55
+mace_polar/carbon_tetrachloride Cl-Cl: first peak 3.71 A, height 1.25

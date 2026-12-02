@@ -1,0 +1,3 @@
+uma_s/water H-H: first peak 2.43 A, height 1.33
+uma_s/water H-O: first peak 1.87 A, height 1.10
+uma_s/water O-O: first peak 2.83 A, height 2.55

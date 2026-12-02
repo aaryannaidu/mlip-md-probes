@@ -1,0 +1,3 @@
+orbmol_v2/carbon_tetrachloride C-C: first peak 5.31 A, height 2.01
+orbmol_v2/carbon_tetrachloride C-Cl: first peak 4.99 A, height 1.67
+orbmol_v2/carbon_tetrachloride Cl-Cl: first peak 3.73 A, height 1.24

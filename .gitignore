@@ -1,0 +1,18 @@
+# Rebuilt locally from the BSCT-SPICE data (scripts/bond_scans/bsct485_scan.py prepare); not redistributed
+results/bond_scans_485/dft.npz
+# External datasets and checkpoints (see README)
+external/
+.venv*/
+__pycache__/
+*.pyc
+.DS_Store
+# LaTeX build products
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*Notes.bib
+# Figures written by the analysis scripts (the paper figures are in paper/figures)
+results/**/*.png
+results/**/*.html

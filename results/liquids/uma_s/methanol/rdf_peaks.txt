@@ -1,0 +1,6 @@
+uma_s/methanol C-C: first peak 3.75 A, height 1.80
+uma_s/methanol C-H: first peak 3.43 A, height 1.10
+uma_s/methanol C-O: first peak 3.53 A, height 1.89
+uma_s/methanol H-H: first peak 4.05 A, height 1.05
+uma_s/methanol H-O: first peak 3.37 A, height 1.05
+uma_s/methanol O-O: first peak 2.75 A, height 3.41

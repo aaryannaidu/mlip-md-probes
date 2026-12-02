@@ -1,0 +1,50 @@
+{
+ "E_dev|acetonitrile": {
+  "uma_s": -0.020241403579689177,
+  "esen_sm_cons": -0.022678903579679853,
+  "orbmol_v2": -0.007341411590567759,
+  "mace_omol": 0.03038750267028263,
+  "mace_polar": 0.028840627670257392
+ },
+ "E_dev|water": {
+  "uma_s": -0.004711229324340138,
+  "esen_sm_cons": -0.00645622301103117,
+  "orbmol_v2": 0.0007593727112009674,
+  "mace_omol": 0.008085645675618026,
+  "mace_polar": 0.00389326286313576
+ },
+ "E_dev|carbon_tetrachloride": {
+  "uma_s": 0.05452209035520354,
+  "esen_sm_cons": 0.06380208333284827,
+  "orbmol_v2": 0.06573808471348457,
+  "mace_omol": -0.11829040964476008,
+  "mace_polar": -0.20709249297724455
+ },
+ "E_dev|methanol": {
+  "uma_s": -0.005035089015939321,
+  "esen_sm_cons": -0.00315199947358451,
+  "orbmol_v2": 0.0001416788101437305,
+  "mace_omol": 0.002920296192166916,
+  "mace_polar": 0.013814991950982857
+ },
+ "P_exp|acetonitrile|uma_s": -332.1414077771759,
+ "P_exp|acetonitrile|esen_sm_cons": -428.03976060205184,
+ "P_exp|acetonitrile|orbmol_v2": -374.9704142907846,
+ "P_exp|acetonitrile|mace_omol": 932.8043112343796,
+ "P_exp|acetonitrile|mace_polar": 46.641920420934184,
+ "P_exp|water|uma_s": -1676.1594216472495,
+ "P_exp|water|esen_sm_cons": -2592.5167629544,
+ "P_exp|water|orbmol_v2": -1359.34616054383,
+ "P_exp|water|mace_omol": -1464.958120379919,
+ "P_exp|water|mace_polar": -1937.788879296076,
+ "P_exp|carbon_tetrachloride|uma_s": -338.93347818373616,
+ "P_exp|carbon_tetrachloride|esen_sm_cons": -484.50482923167266,
+ "P_exp|carbon_tetrachloride|orbmol_v2": -557.1255498730643,
+ "P_exp|carbon_tetrachloride|mace_omol": -53.36684082640005,
+ "P_exp|carbon_tetrachloride|mace_polar": -118.62271656033185,
+ "P_exp|methanol|uma_s": -528.6662337621317,
+ "P_exp|methanol|esen_sm_cons": -981.4641254800457,
+ "P_exp|methanol|orbmol_v2": -365.4150321708784,
+ "P_exp|methanol|mace_omol": -751.5392707546201,
+ "P_exp|methanol|mace_polar": -590.5292356924525
+}

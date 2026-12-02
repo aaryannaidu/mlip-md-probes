@@ -1,0 +1,6 @@
+uma_s/acetonitrile C-C: first peak 3.97 A, height 1.47
+uma_s/acetonitrile C-H: first peak 3.65 A, height 1.02
+uma_s/acetonitrile C-N: first peak 3.49 A, height 1.87
+uma_s/acetonitrile H-H: first peak 4.27 A, height 1.07
+uma_s/acetonitrile H-N: first peak 2.79 A, height 1.34
+uma_s/acetonitrile N-N: first peak 3.85 A, height 1.45

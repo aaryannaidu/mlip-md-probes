@@ -1,0 +1,6 @@
+orbmol_v2/methanol C-C: first peak 3.85 A, height 1.99
+orbmol_v2/methanol C-H: first peak 3.43 A, height 1.11
+orbmol_v2/methanol C-O: first peak 3.53 A, height 1.98
+orbmol_v2/methanol H-H: first peak 3.71 A, height 1.02
+orbmol_v2/methanol H-O: first peak 3.35 A, height 1.03
+orbmol_v2/methanol O-O: first peak 2.75 A, height 3.48

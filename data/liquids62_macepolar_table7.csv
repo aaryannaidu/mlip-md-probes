@@ -1,0 +1,64 @@
+# Densities of 62 organic liquids (g/cm3) from MACE-POLAR-1 (arXiv 2602.19411), SI Table 7: NPT ~1000 atoms, ASE MTK barostat, last 500 ps. SMILES added by us.
+name,smiles,T_K,rho_exp,rho_mace_omol,rho_mace_polar_1m,rho_mace_polar_1l,rho_uma_s
+"1,2-dichloroethane",ClCCCl,303.0,1.245,1.354,1.370,1.333,1.369
+"1,2-dimethoxyethane",COCCOC,303.0,0.864,0.983,0.963,0.971,0.956
+o-xylene,Cc1ccccc1C,278.0,0.880,1.031,0.965,0.978,0.984
+"1,3-dioxolane",C1COCO1,298.0,1.060,1.166,1.169,1.150,1.176
+"1,4-dioxane",C1COCCO1,298.0,1.034,1.168,1.134,1.147,1.160
+1-butanol,CCCCO,298.0,0.809,0.916,0.901,0.891,0.894
+1-octanol,CCCCCCCCO,298.0,0.826,0.931,0.917,0.904,0.919
+1-propanol,CCCO,303.0,0.800,0.908,0.890,0.874,0.881
+2-butanone,CCC(C)=O,303.0,0.800,0.936,0.895,0.849,0.895
+t-butyl alcohol,CC(C)(C)O,298.0,0.789,0.894,0.865,0.864,0.876
+fluoroethylene carbonate,O=C1OCC(F)O1,298.0,1.485,1.616,1.612,1.468,1.600
+"N,N-dimethylformamide",CN(C)C=O,303.0,0.945,1.044,1.028,1.026,1.031
+N-methyl-2-pyrrolidone,CN1CCCC1=O,303.0,1.023,1.130,1.115,1.108,1.111
+acetic acid,CC(=O)O,303.0,1.045,1.198,1.187,1.056,1.170
+acetone,CC(C)=O,303.0,0.784,0.930,0.872,0.837,0.879
+acetonitrile,CC#N,298.0,0.786,0.623,0.863,0.782,0.873
+acetophenone,CC(=O)c1ccccc1,298.0,1.028,1.166,1.113,1.075,1.117
+benzamide,NC(=O)c1ccccc1,408.0,1.079,1.192,1.143,1.106,1.167
+benzene,c1ccccc1,298.0,0.876,0.994,0.954,0.968,0.961
+benzenethiol,Sc1ccccc1,298.0,1.077,1.204,1.132,1.149,1.161
+bromobenzene,Brc1ccccc1,298.0,1.495,1.675,1.592,1.579,1.621
+carbon tetrachloride,ClC(Cl)(Cl)Cl,298.0,1.594,1.672,1.611,1.669,1.746
+chlorobenzene,Clc1ccccc1,298.0,1.106,1.242,1.197,1.187,1.221
+chloroform,ClC(Cl)Cl,303.0,1.479,1.565,1.536,1.534,1.595
+cyclohexane,C1CCCCC1,303.0,0.774,0.916,0.883,0.889,0.888
+dibromomethane,BrCBr,298.0,2.497,2.668,2.693,2.562,2.668
+dichloromethane,ClCCl,298.0,1.327,1.399,1.438,1.418,1.440
+diethyl carbonate,CCOC(=O)OCC,303.0,0.969,1.113,1.082,1.060,1.079
+diethyl ether,CCOCC,298.0,0.714,0.841,0.801,0.815,0.809
+diethylene glycol,OCCOCCO,293.0,1.120,1.230,1.213,1.198,1.206
+diglyme,COCCOCCOC,298.0,0.943,1.062,1.046,1.052,1.049
+dimethyl carbonate,COC(=O)OC,303.0,1.064,1.211,1.194,1.180,1.183
+dimethyl sulfide,CSC,298.0,0.848,0.956,0.916,0.927,0.929
+dimethyl sulfoxide,CS(C)=O,303.0,1.101,1.205,1.172,1.217,1.193
+ethanol,CCO,298.0,0.789,0.898,0.880,0.861,0.873
+ethyl acetate,CCOC(C)=O,298.0,0.900,1.071,1.036,1.002,1.038
+ethylene carbonate,O=C1OCCO1,317.0,1.321,1.434,1.427,1.361,1.429
+ethylene glycol,OCCO,298.0,1.113,1.212,1.201,1.174,1.191
+ethyl methyl carbonate,CCOC(=O)OC,298.0,1.012,1.156,1.128,1.110,1.119
+fluorobenzene,Fc1ccccc1,298.0,1.022,1.185,1.091,1.087,1.129
+formaldehyde,C=O,258.0,0.815,0.958,0.997,1.058,0.983
+glycerol,OCC(O)CO,298.0,1.261,1.346,1.328,1.317,1.325
+hexamethylphosphoramide,CN(C)P(=O)(N(C)C)N(C)C,298.0,1.030,1.152,1.114,1.150,1.116
+hexane,CCCCCC,298.0,0.661,0.773,0.742,0.741,0.749
+methanethiol,CS,298.0,0.867,0.997,0.925,0.907,0.961
+methanol,CO,298.0,0.791,0.896,0.884,0.874,0.870
+anisole,COc1ccccc1,298.0,0.994,1.120,1.069,1.079,1.080
+methyl acetate,COC(C)=O,298.0,0.934,1.111,1.080,1.043,1.073
+methyl benzoate,COC(=O)c1ccccc1,303.0,1.084,1.230,1.175,1.139,1.184
+methyl t-butyl ether,COC(C)(C)C,303.0,0.735,0.865,0.822,0.843,0.839
+morpholine,C1COCCN1,298.0,1.000,1.117,1.091,1.105,1.096
+nitromethane,C[N+](=O)[O-],298.0,1.137,1.326,1.188,1.148,1.218
+nitrobenzene,O=[N+]([O-])c1ccccc1,298.0,1.204,1.310,1.273,1.255,1.286
+propylene carbonate,CC1COC(=O)O1,298.0,1.205,1.324,1.295,1.240,1.312
+pyridine,c1ccncc1,298.0,0.982,1.090,1.073,1.066,1.068
+quinoline,c1ccc2ncccc2c1,293.0,1.098,1.216,1.182,1.171,1.185
+tetrahydrofuran,C1CCOC1,303.0,0.883,1.000,0.973,0.967,0.993
+thioanisole,CSc1ccccc1,298.0,1.058,1.180,1.123,1.134,1.144
+thiophene,c1ccsc1,298.0,1.065,1.158,1.111,1.085,1.175
+toluene,Cc1ccccc1,298.0,0.867,0.999,0.926,0.944,0.947
+triethylamine,CCN(CC)CC,298.0,0.728,0.853,0.817,0.836,0.830
+vinylene carbonate,O=C1OC=CO1,303.0,1.350,1.522,1.412,1.386,1.495

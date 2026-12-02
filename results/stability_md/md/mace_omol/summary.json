@@ -1,0 +1,41 @@
+{
+ "T2000": {
+  "stage": "T2000",
+  "T_target": 2000.0,
+  "wall_s": 1070.8,
+  "mean_T_second_half": 1982.7,
+  "n_guarded": 0,
+  "guarded_molecules": [],
+  "median_max_T_jump_10fs": 950.5,
+  "max_T_jump_10fs": 2311.9,
+  "min_pair_distance_A": 0.813,
+  "systems_with_broken_bond": 4,
+  "systems_with_new_contact": 3
+ },
+ "T3000": {
+  "stage": "T3000",
+  "T_target": 3000.0,
+  "wall_s": 1066.1,
+  "mean_T_second_half": 2947.4,
+  "n_guarded": 0,
+  "guarded_molecules": [],
+  "median_max_T_jump_10fs": 1461.4,
+  "max_T_jump_10fs": 3464.8,
+  "min_pair_distance_A": 0.768,
+  "systems_with_broken_bond": 68,
+  "systems_with_new_contact": 13
+ },
+ "T5000": {
+  "stage": "T5000",
+  "T_target": 5000.0,
+  "wall_s": 1248.4,
+  "mean_T_second_half": 4875.7,
+  "n_guarded": 0,
+  "guarded_molecules": [],
+  "median_max_T_jump_10fs": 2350.9,
+  "max_T_jump_10fs": 6289.8,
+  "min_pair_distance_A": 0.483,
+  "systems_with_broken_bond": 117,
+  "systems_with_new_contact": 103
+ }
+}

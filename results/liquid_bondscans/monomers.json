@@ -1,0 +1,32 @@
+{
+ "uma_s": {
+  "water": -2079.862060546875,
+  "methanol": -3148.799560546875,
+  "acetonitrile": -3612.34375,
+  "carbon_tetrachloride": -51126.296875
+ },
+ "esen_sm_cons": {
+  "water": -2079.861572265625,
+  "methanol": -3148.800048828125,
+  "acetonitrile": -3612.344482421875,
+  "carbon_tetrachloride": -51126.30078125
+ },
+ "orbmol_v2": {
+  "water": -2079.8620822429657,
+  "methanol": -3148.801341176033,
+  "acetonitrile": -3612.34456628561,
+  "carbon_tetrachloride": -51126.30069060624
+ },
+ "mace_omol": {
+  "water": -2079.863037109375,
+  "methanol": -3148.80224609375,
+  "acetonitrile": -3612.34716796875,
+  "carbon_tetrachloride": -51126.30078125
+ },
+ "mace_polar": {
+  "water": -2079.863037109375,
+  "methanol": -3148.80078125,
+  "acetonitrile": -3612.342529296875,
+  "carbon_tetrachloride": -51126.328125
+ }
+}

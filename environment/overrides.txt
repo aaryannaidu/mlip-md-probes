@@ -1,0 +1,3 @@
+# fairchem-core 2.20.0 declares torch<2.9 and e3nn>=0.5; all runs used torch 2.11 and e3nn 0.4.4 (needed by MACE).
+torch==2.11.0+cu128
+e3nn==0.4.4

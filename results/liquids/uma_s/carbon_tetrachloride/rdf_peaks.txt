@@ -1,0 +1,3 @@
+uma_s/carbon_tetrachloride C-C: first peak 5.35 A, height 2.01
+uma_s/carbon_tetrachloride C-Cl: first peak 4.99 A, height 1.62
+uma_s/carbon_tetrachloride Cl-Cl: first peak 3.73 A, height 1.26

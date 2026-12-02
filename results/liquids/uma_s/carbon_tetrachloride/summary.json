@@ -1,0 +1,20 @@
+{
+ "liquid": "carbon tetrachloride",
+ "T_K": 298.0,
+ "rho_exp": 1.594,
+ "n_atoms": 600,
+ "n_mol": 120,
+ "dt_fs": 2.0,
+ "h_mass": 4.0,
+ "npt_ps": 100.0,
+ "U_liq_eV_per_mol": -51126.55137666666,
+ "rho_mean": 1.7096557537078858,
+ "rho_std": 0.016573142055757467,
+ "rho_sem": 0.003324418335099742,
+ "U_liq_sem_eV_per_mol": 0.0012024927810814427,
+ "P_mean_bar": 44.24763183116913,
+ "ms_per_step": 228.5,
+ "status": "done",
+ "U_gas_eV": -51126.195693359376,
+ "dHvap_kJ_mol": 36.79593160858886
+}

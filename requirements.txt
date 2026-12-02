@@ -1,0 +1,5 @@
+# Analysis, figures and tables (CPU only): every script that reads results/ and writes summaries or figures.
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.8
+ase>=3.23

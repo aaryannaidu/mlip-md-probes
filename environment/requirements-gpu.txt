@@ -1,0 +1,22 @@
+# Packages used for every model evaluation and simulation (Python 3.12, CUDA 12.8 wheels, NVIDIA A100 and L4).
+# Install with environment/install_gpu.sh, which applies the two overrides below.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torch-sim-atomistic==0.6.2
+mace-torch @ git+https://github.com/ACEsuit/mace.git@4d2da09413ac1407f37cdbb6b81fa28e4c15655e
+graph_longrange @ git+https://github.com/WillBaldwin0/graph_electrostatics.git@0e21d5546c482d08388a08eb4d948e833227ce47
+fairchem-core==2.20.0
+orb-models==0.7.0
+cuequivariance==0.10.0
+cuequivariance-torch==0.10.0
+cuequivariance-ops-torch-cu12==0.10.0
+e3nn==0.4.4
+ase==3.28.0
+rdkit==2026.3.2
+numpy==2.4.4
+scipy==1.17.1
+warp-lang==1.18.0
+nvalchemi-toolkit==0.1.0
+nvalchemi-toolkit-ops==0.5.0
+huggingface_hub==1.17.0
+matscipy==1.2.0

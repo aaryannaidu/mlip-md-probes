@@ -1,0 +1,6 @@
+mace_omol/acetonitrile C-C: first peak 4.07 A, height 1.47
+mace_omol/acetonitrile C-H: first peak 4.63 A, height 1.23
+mace_omol/acetonitrile C-N: first peak 3.49 A, height 1.78
+mace_omol/acetonitrile H-H: first peak 4.33 A, height 1.07
+mace_omol/acetonitrile H-N: first peak 2.69 A, height 1.24
+mace_omol/acetonitrile N-N: first peak 3.87 A, height 1.35

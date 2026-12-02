@@ -1,0 +1,20 @@
+{
+ "liquid": "acetonitrile",
+ "T_K": 298.0,
+ "rho_exp": 0.786,
+ "n_atoms": 600,
+ "n_mol": 100,
+ "dt_fs": 2.0,
+ "h_mass": 4.0,
+ "npt_ps": 100.0,
+ "U_liq_eV_per_mol": -3612.48580775,
+ "rho_mean": 0.6388490012170142,
+ "rho_std": 0.021600211474023412,
+ "rho_sem": 0.006100307274955177,
+ "U_liq_sem_eV_per_mol": 0.0017603394341821404,
+ "P_mean_bar": -30.794286309337615,
+ "ms_per_step": 434.8,
+ "status": "done",
+ "U_gas_eV": -3612.2059930419923,
+ "dHvap_kJ_mol": 29.4757270465167
+}

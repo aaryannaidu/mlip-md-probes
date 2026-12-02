@@ -1,0 +1,14 @@
+{
+ "mace_omol": {
+  "water": -2079.8631850060847,
+  "methanol": -3148.8019798622863,
+  "acetonitrile": -3612.3463140144963,
+  "carbon_tetrachloride": -51126.30059992032
+ },
+ "mace_polar": {
+  "water": -2079.863161280533,
+  "methanol": -3148.8018072410023,
+  "acetonitrile": -3612.342741369276,
+  "carbon_tetrachloride": -51126.325044880985
+ }
+}
